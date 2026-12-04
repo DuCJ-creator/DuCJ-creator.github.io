@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Earth 5-Skill Arena：在同一個入口探索聽、看、讀、說、寫五項英語實戰能力與學習資源。">
+    <meta name="theme-color" content="#071522">
+    <title>EARTH · 5-Skill Arena 聽看讀說寫</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-canvas: #070b16;
+            --card-dark: #0f1629;
+            --card-hover: #16203a;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --earth-cyan: #38bdf8;
+            --earth-emerald: #34d399;
+            --earth-glow: rgba(56, 189, 248, 0.25);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px 28px 40px 28px;
+            background-image: radial-gradient(circle at 50% 0%, #111d3a 0%, var(--bg-canvas) 65%);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* 1. 頂部小標籤列 */
+        .top-pill-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            background: rgba(15, 22, 41, 0.75);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            margin-bottom: 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--earth-cyan);
+        }
+
+        /* 2. Hero Banner */
+        .hero-banner {
+            position: relative;
+            background: linear-gradient(135deg, rgba(16, 26, 52, 0.9) 0%, rgba(10, 16, 34, 0.95) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 32px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            right: -80px;
+            top: -120px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            border: 1px solid rgba(56, 189, 248, 0.08);
+            pointer-events: none;
+        }
+
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            z-index: 1;
+        }
+
+        /* 地球球體視覺 */
+        .planet-sphere {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: radial-gradient(circle at 30% 30%, #38bdf8 0%, #0284c7 45%, #065f46 80%, #042f2e 100%);
+            box-shadow: 
+                0 0 30px rgba(56, 189, 248, 0.35),
+                inset -12px -12px 24px rgba(0, 0, 0, 0.65),
+                inset 6px 6px 14px rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .planet-sphere::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            width: 34px;
+            height: 24px;
+            background: rgba(52, 211, 153, 0.55);
+            border-radius: 40% 60% 50% 40%;
+            filter: blur(2px);
+        }
+
+        .planet-sphere::after {
+            content: "";
+            position: absolute;
+            bottom: 16px;
+            right: 12px;
+            width: 38px;
+            height: 22px;
+            background: rgba(16, 185, 129, 0.5);
+            border-radius: 60% 40% 30% 70%;
+            filter: blur(2px);
+        }
+
+        .hero-info .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            color: var(--earth-cyan);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .hero-info h1 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-info h1 span.zh-sub {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .hero-info p {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* 右側迷你五芒星雷達狀態圖 */
+        .hero-radar {
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .radar-bg {
+            fill: rgba(56, 189, 248, 0.06);
+            stroke: rgba(56, 189, 248, 0.25);
+            stroke-width: 1.5;
+        }
+
+        .radar-star {
+            fill: none;
+            stroke: rgba(52, 211, 153, 0.35);
+            stroke-width: 1;
+            stroke-dasharray: 3 3;
+        }
+
+        .radar-active {
+            fill: rgba(56, 189, 248, 0.28);
+            stroke: var(--earth-cyan);
+            stroke-width: 2;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* 3. 目錄操作區塊 */
+        .directory-section {
+            background: rgba(12, 18, 36, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 28px 32px;
+        }
+
+        .dir-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .dir-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .dir-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .dir-note {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .step-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--earth-cyan);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 五大維度卡片列 */
+        .skill-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 1024px) {
+            .skill-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .skill-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-radar {
+                display: none;
+            }
+        }
+
+        .skill-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 18px 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .skill-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .skill-card.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(16, 185, 129, 0.12) 100%);
+            border-color: var(--earth-cyan);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
+        }
+
+        .skill-card-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .skill-pill {
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--earth-cyan);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .skill-card.active .skill-pill {
+            background: var(--earth-cyan);
+            color: #050914;
+        }
+
+        .skill-names h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .skill-names span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .skill-count {
+            text-align: right;
+        }
+
+        .skill-count strong {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .skill-count small {
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+        }
+
+        /* 4. 第二步：外部資源膠囊選單與學習視窗 */
+        .resource-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .res-chip {
+            background: var(--card-dark);
+            border: 1px solid var(--border-subtle);
+            color: #cbd5e1;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .res-chip:hover {
+            border-color: var(--earth-cyan);
+            color: #fff;
+        }
+
+        .res-chip.active {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: var(--earth-cyan);
+            color: #fff;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+        }
+
+        .res-chip a.ext-icon {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            padding-left: 6px;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .res-chip a.ext-icon:hover {
+            color: var(--earth-emerald);
+        }
+
+        /* 內嵌預覽區 (iFrame Viewport) */
+        .viewport-box {
+            width: 100%;
+            height: 620px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: #060a14;
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        /* 受安全政策限制時的提示畫面 */
+        .fallback-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, #111c38 0%, #070b16 100%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px;
+        }
+
+        .fallback-overlay i.shield-icon {
+            font-size: 3rem;
+            color: var(--earth-cyan);
+            margin-bottom: 16px;
+        }
+
+        .fallback-overlay h3 {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .fallback-overlay p {
+            color: var(--text-secondary);
+            max-width: 460px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .launch-btn {
+            background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%);
+            color: #050914;
+            font-weight: 800;
+            padding: 12px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .launch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+        }
+
+        /* Earth portal visual upgrade — links and learning data remain unchanged */
+        :root {
+            --bg-canvas: #040b13;
+            --card-dark: rgba(10, 27, 38, 0.78);
+            --card-hover: rgba(15, 42, 55, 0.92);
+            --border-subtle: rgba(133, 207, 219, 0.15);
+            --earth-cyan: #74d9eb;
+            --earth-emerald: #51d49b;
+            --earth-glow: rgba(90, 205, 220, 0.25);
+            --earth-deep: #0c5260;
+            --earth-night: #071522;
+            --text-primary: #f3fbfc;
+            --text-secondary: #9db5bd;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            position: relative;
+            isolation: isolate;
+            padding: 0 28px 46px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 14% 8%, rgba(38, 144, 157, 0.18), transparent 31%),
+                radial-gradient(circle at 88% 0%, rgba(29, 99, 136, 0.20), transparent 32%),
+                linear-gradient(148deg, #030910 0%, #06131e 50%, #071a23 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.55;
+            background-image:
+                radial-gradient(circle, rgba(225, 251, 255, 0.7) 0 1px, transparent 1.35px),
+                radial-gradient(circle, rgba(111, 219, 235, 0.48) 0 1px, transparent 1.45px);
+            background-size: 127px 127px, 191px 191px;
+            background-position: 21px 18px, 83px 57px;
+            mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.9) 48%, transparent 94%);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            left: 50%;
+            top: -430px;
+            z-index: -1;
+            width: min(1120px, 94vw);
+            aspect-ratio: 1;
+            border: 1px solid rgba(116, 217, 235, 0.09);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow:
+                0 0 0 110px rgba(116, 217, 235, 0.025),
+                0 0 0 240px rgba(116, 217, 235, 0.018);
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
+        }
+
+        .top-pill-bar {
+            min-height: 76px;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 0 6px;
+            margin: 0 0 18px;
+            border: 0;
+            border-bottom: 1px solid var(--border-subtle);
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .portal-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+            letter-spacing: 0.16em;
+        }
+
+        .portal-brand > i {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            color: var(--earth-cyan);
+            border: 1px solid rgba(116, 217, 235, 0.32);
+            border-radius: 50%;
+            background: rgba(71, 176, 190, 0.09);
+            box-shadow: inset 0 0 18px rgba(116, 217, 235, 0.08);
+        }
+
+        .portal-brand b {
+            color: var(--earth-cyan);
+        }
+
+        .portal-meta {
+            color: var(--text-secondary);
+            font-size: 0.66rem;
+            letter-spacing: 0.2em;
+            white-space: nowrap;
+        }
+
+        .hero-banner {
+            min-height: 236px;
+            padding: 32px clamp(24px, 4vw, 54px);
+            margin-bottom: 18px;
+            border-color: rgba(116, 217, 235, 0.18);
+            border-radius: 28px;
+            background:
+                linear-gradient(104deg, rgba(11, 37, 49, 0.88), rgba(5, 18, 31, 0.93)),
+                radial-gradient(circle at 78% 20%, rgba(69, 202, 181, 0.14), transparent 32%);
+            box-shadow: 0 30px 80px rgba(0, 5, 12, 0.38);
+            backdrop-filter: blur(18px);
+        }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.28;
+            pointer-events: none;
+            background: repeating-linear-gradient(118deg, transparent 0 54px, rgba(135, 224, 233, 0.045) 55px 56px, transparent 57px 110px);
+        }
+
+        .hero-banner::after {
+            right: -128px;
+            top: -245px;
+            width: 620px;
+            height: 620px;
+            border-color: rgba(116, 217, 235, 0.1);
+            box-shadow: inset 0 0 0 65px rgba(116, 217, 235, 0.018), inset 0 0 0 132px rgba(116, 217, 235, 0.012);
+        }
+
+        .hero-left {
+            gap: 34px;
+        }
+
+        .planet-sphere {
+            width: 112px;
+            height: 112px;
+            background:
+                radial-gradient(circle at 29% 24%, rgba(255,255,255,.75), transparent 8%),
+                radial-gradient(circle at 33% 30%, #66d6e9 0%, #2489ad 42%, #0b5967 67%, #042632 100%);
+            box-shadow:
+                -12px 18px 38px rgba(34, 154, 174, 0.25),
+                0 0 52px rgba(72, 204, 216, 0.16),
+                inset -18px -18px 30px rgba(0, 9, 20, 0.72),
+                inset 8px 7px 18px rgba(255,255,255,0.24);
+        }
+
+        .planet-sphere::before {
+            top: 19px;
+            left: 18px;
+            width: 47px;
+            height: 35px;
+            background: rgba(89, 211, 151, 0.68);
+            border-radius: 58% 42% 61% 39% / 41% 54% 46% 59%;
+            filter: blur(1.2px);
+            transform: rotate(-12deg);
+            box-shadow: 18px 20px 0 -8px rgba(79, 193, 126, 0.54);
+        }
+
+        .planet-sphere::after {
+            bottom: 17px;
+            right: 12px;
+            width: 45px;
+            height: 31px;
+            background: rgba(55, 176, 116, 0.57);
+            border-radius: 44% 56% 31% 69% / 58% 42% 58% 42%;
+            filter: blur(1px);
+            transform: rotate(17deg);
+        }
+
+        .hero-info .eyebrow {
+            font-size: 0.66rem;
+            letter-spacing: 0.22em;
+            margin-bottom: 9px;
+        }
+
+        .hero-info h1 {
+            font-size: clamp(2.4rem, 5vw, 4.8rem);
+            line-height: 0.95;
+            letter-spacing: -0.055em;
+        }
+
+        .hero-info h1 span.zh-sub {
+            color: #b7cbd0;
+            font-size: 0.42em;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-info p {
+            max-width: 720px;
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        .hero-side {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero-radar {
+            width: 104px;
+            height: 104px;
+            filter: drop-shadow(0 0 16px rgba(116, 217, 235, 0.13));
+        }
+
+        .hero-metrics {
+            display: grid;
+            gap: 8px;
+        }
+
+        .hero-metrics span {
+            min-width: 82px;
+            padding: 9px 10px;
+            border-left: 1px solid rgba(116, 217, 235, 0.26);
+            color: var(--text-secondary);
+            font-size: 0.62rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .hero-metrics strong {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            letter-spacing: -0.03em;
+        }
+
+        .directory-section {
+            padding: 26px;
+            border-color: rgba(116, 217, 235, 0.16);
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(8, 27, 38, 0.84), rgba(5, 16, 28, 0.79));
+            box-shadow: 0 30px 80px rgba(0, 5, 12, 0.33);
+            backdrop-filter: blur(18px);
+        }
+
+        .dir-header {
+            padding: 2px 4px 21px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .dir-eyebrow {
+            color: var(--earth-cyan);
+            font-size: 0.63rem;
+            letter-spacing: 0.21em;
+        }
+
+        .dir-title {
+            margin-top: 4px;
+            font-size: 1.55rem;
+            letter-spacing: -0.04em;
+        }
+
+        .step-label {
+            margin: 22px 0 13px;
+            color: #a8e8ee;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .step-label::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--earth-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--earth-glow);
+        }
+
+        .skill-cards-grid {
+            gap: 10px;
+            margin-bottom: 29px;
+        }
+
+        .skill-card {
+            position: relative;
+            min-height: 132px;
+            align-items: flex-start;
+            padding: 19px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(14, 39, 50, 0.78), rgba(8, 23, 35, 0.82));
+        }
+
+        .skill-card::after {
+            content: "";
+            position: absolute;
+            right: -28px;
+            bottom: -40px;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(116, 217, 235, 0.08);
+            border-radius: 50%;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(116, 217, 235, 0.38);
+            box-shadow: 0 16px 34px rgba(0, 8, 14, 0.28);
+        }
+
+        .skill-card:hover::after,
+        .skill-card.active::after {
+            transform: scale(1.24);
+            border-color: rgba(116, 217, 235, 0.18);
+        }
+
+        .skill-card.active {
+            background: linear-gradient(145deg, rgba(38, 126, 139, 0.22), rgba(34, 107, 81, 0.17));
+            border-color: var(--earth-cyan);
+            box-shadow: inset 0 0 0 1px rgba(116, 217, 235, 0.11), 0 14px 38px rgba(12, 111, 121, 0.16);
+        }
+
+        .skill-card-left {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .skill-pill {
+            padding: 6px 9px;
+            border-radius: 999px;
+            font-size: 0.61rem;
+            letter-spacing: 0.12em;
+        }
+
+        .skill-names h3 {
+            font-size: 1.08rem;
+        }
+
+        .skill-names span {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.68rem;
+            line-height: 1.35;
+        }
+
+        .skill-count {
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-count strong {
+            color: #dffbff;
+            font-size: 1.45rem;
+        }
+
+        .resource-chips {
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .res-chip {
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(10, 30, 42, 0.82);
+            font-size: 0.8rem;
+        }
+
+        .res-chip:hover {
+            transform: translateY(-1px);
+            background: rgba(15, 45, 57, 0.94);
+        }
+
+        .res-chip.active {
+            color: #f5feff;
+            background: linear-gradient(135deg, rgba(44, 142, 154, 0.32), rgba(33, 132, 93, 0.25));
+            box-shadow: inset 0 0 0 1px rgba(116, 217, 235, 0.12), 0 8px 24px rgba(8, 104, 112, 0.14);
+        }
+
+        .viewport-caption {
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 12px 18px;
+            border: 1px solid var(--border-subtle);
+            border-bottom: 0;
+            border-radius: 18px 18px 0 0;
+            background: rgba(6, 18, 29, 0.96);
+        }
+
+        .viewport-caption span {
+            color: var(--earth-cyan);
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+        }
+
+        .viewport-caption small {
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+        }
+
+        .viewport-box {
+            height: min(720px, 72vh);
+            min-height: 520px;
+            border-color: rgba(116, 217, 235, 0.17);
+            border-radius: 0 0 18px 18px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.015);
+        }
+
+        .fallback-overlay {
+            background:
+                radial-gradient(circle at 50% 40%, rgba(30, 114, 126, 0.2), transparent 34%),
+                linear-gradient(145deg, #071723, #040b13);
+        }
+
+        .launch-btn {
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--earth-cyan), var(--earth-emerald));
+        }
+
+        @media (max-width: 1024px) {
+            .skill-cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero-side {
+                gap: 8px;
+            }
+
+            .hero-metrics {
+                display: none;
+            }
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 0 12px 30px;
+            }
+
+            .top-pill-bar {
+                min-height: 64px;
+            }
+
+            .portal-meta {
+                font-size: 0;
+            }
+
+            .portal-meta::after {
+                content: "20 RESOURCES";
+                font-size: 0.58rem;
+            }
+
+            .hero-banner {
+                min-height: 205px;
+                padding: 24px 20px;
+            }
+
+            .hero-left {
+                gap: 18px;
+            }
+
+            .planet-sphere {
+                width: 76px;
+                height: 76px;
+            }
+
+            .hero-info h1 {
+                font-size: clamp(2rem, 9vw, 3.3rem);
+            }
+
+            .hero-info h1 span.zh-sub {
+                display: block;
+                margin-top: 8px;
+            }
+
+            .hero-info p {
+                font-size: 0.78rem;
+            }
+
+            .hero-side {
+                display: none;
+            }
+
+            .directory-section {
+                padding: 14px;
+                border-radius: 22px;
+            }
+
+            .dir-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .skill-cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .skill-card {
+                min-height: 124px;
+                padding: 15px;
+            }
+
+            .viewport-caption {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .viewport-box {
+                height: 68vh;
+                min-height: 520px;
+            }
+        }
+
+        @media (max-width: 470px) {
+            .portal-brand > span {
+                font-size: 0.68rem;
+            }
+
+            .skill-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-card {
+                min-height: 105px;
+            }
+
+            .skill-card-left {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--earth-cyan);
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 頂部模組標籤條 -->
+        <div class="top-pill-bar">
+            <div class="portal-brand">
+                <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+                <span>5-SKILL <b>ARENA</b></span>
+            </div>
+            <span class="portal-meta">EARTH · 05 SKILL DOMAINS · 20 RESOURCES</span>
+        </div>
+
+        <!-- Hero Banner -->
+        <section class="hero-banner">
+            <div class="hero-left">
+                <div class="planet-sphere"></div>
+                <div class="hero-info">
+                    <div class="eyebrow">EARTH · 5-SKILL PORTAL</div>
+                    <h1>5-Skill Arena <span class="zh-sub">聽看讀說寫</span></h1>
+                    <p>一個入口，完整匯集聽、看、讀、說、寫五大真實語境資源與杜老師 AI 互動教練。</p>
+                </div>
+            </div>
+
+            <div class="hero-side">
+                <!-- 五芒星雷達微縮圖 -->
+                <svg class="hero-radar" viewBox="0 0 200 200" aria-label="五項技能雷達圖" role="img">
+                    <polygon class="radar-bg" points="100,18 178,74 148,166 52,166 22,74" />
+                    <polygon class="radar-star" points="100,18 148,166 22,74 178,74 52,166" />
+                    <polygon id="radar-poly" class="radar-active" points="100,18 142,86 126,136 74,136 58,86" />
+                </svg>
+                <div class="hero-metrics" aria-label="內容統計">
+                    <span><strong>05</strong>Skill domains</span>
+                    <span><strong>20</strong>Learning resources</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 目錄操作區 -->
+        <section class="directory-section">
+            <div class="dir-header">
+                <div>
+                    <div class="dir-eyebrow">SKILL DIRECTORY</div>
+                    <div class="dir-title">先選維度，再選資源</div>
+                </div>
+                <div class="dir-note">聽、看、讀、說、寫為五項核心語言實戰能力。</div>
+            </div>
+
+            <!-- 01 選擇學習維度 -->
+            <div class="step-label">01 選擇學習維度</div>
+            <div class="skill-cards-grid" id="skill-cards"></div>
+
+            <!-- 02 選擇外部資源或 AI 教練 -->
+            <div class="step-label" id="step2-label">02 選擇練習平台</div>
+            <div class="resource-chips" id="resource-chips"></div>
+
+            <div class="viewport-caption">
+                <span>LIVE LEARNING WINDOW</span>
+                <small>在此預覽資源，或使用外開圖示於新分頁開啟。</small>
+            </div>
+            <!-- 內嵌預覽 / 外部跳轉視窗 -->
+            <div class="viewport-box">
+                <iframe id="main-frame" src="" title="Learning Resource"></iframe>
+                
+                <div class="fallback-overlay" id="fallback-overlay">
+                    <i class="fa-solid fa-shield-halved shield-icon"></i>
+                    <h3>受原網站安全政策限制</h3>
+                    <p>該國際學習平台（如 BBC、TED、VOA 等）設有安全防護，無法直接在內嵌視窗中顯示。請點擊下方按鈕於新分頁開啟學習！</p>
+                    <a id="fallback-btn" href="#" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                        前往原網站學習 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const skillCategories = [
+            {
+                key: 'listen',
+                code: 'LISTEN',
+                zh: '聽一聽',
+                en: 'Listening Comprehension',
+                radarPoints: '100,18 142,86 126,136 74,136 58,86',
+                links: [
+                    { name: 'VOA: English in a Minute', url: 'https://learningenglish.voanews.com/z/3619', blockIframe: true },
+                    { name: 'BBC: 6 Minute English', url: 'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english', blockIframe: true },
+                    { name: 'Test English - Listening', url: 'https://test-english.com/listening/', blockIframe: false }
+                ]
+            },
+            {
+                key: 'watch',
+                code: 'WATCH',
+                zh: '看一看',
+                en: 'Audio-Visual Media',
+                radarPoints: '100,55 178,74 126,136 74,136 58,86',
+                links: [
+                    { name: 'Music Videos (Nostalgia Machine)', url: 'http://thenostalgiamachine.com/', blockIframe: false },
+                    { name: 'TED-Ed: Lessons Worth Sharing', url: 'https://ed.ted.com/', blockIframe: true },
+                    { name: 'TED Talks', url: 'https://www.ted.com/talks', blockIframe: true }
+                ]
+            },
+            {
+                key: 'read',
+                code: 'READ',
+                zh: '讀一讀',
+                en: 'Extensive & Graded Reading',
+                radarPoints: '100,55 142,86 148,166 74,136 58,86',
+                links: [
+                    { name: 'BBC Reading Room', url: 'https://www.bbc.co.uk/learningenglish/features/the_reading_room', blockIframe: true },
+                    { name: 'News in Levels', url: 'https://www.newsinlevels.com/', blockIframe: false },
+                    { name: 'Breaking News English', url: 'https://breakingnewsenglish.com/', blockIframe: false },
+                    { name: 'Science Reading for Kids (AMNH)', url: 'https://www.amnh.org/explore/ology/reading', blockIframe: false },
+                    { name: 'Science News', url: 'https://www.sciencenews.org/', blockIframe: false },
+                    { name: 'Test English - Reading', url: 'https://test-english.com/reading/', blockIframe: false },
+                    { name: 'CHHS Monthly 刊物', url: 'https://ducj-creator.github.io/events/chhsmonthly/', blockIframe: false }
+                ]
+            },
+            {
+                key: 'speak',
+                code: 'SPEAK',
+                zh: '說一說',
+                en: 'AI Speaking & Pronunciation',
+                radarPoints: '100,55 142,86 126,136 52,166 58,86',
+                links: [
+                    { name: 'Speak & Improve', url: 'https://speakandimprove.com/', blockIframe: false },
+                    { name: 'Gliglish AI Dialogue', url: 'https://gliglish.com/free', blockIframe: false },
+                    { name: 'Sentence Bank 例句庫', url: 'https://ducj-creator.github.io/Pronunciation/sentence-practice/bank.html', blockIframe: false },
+                    { name: 'Self Entry 自主練習', url: 'https://ducj-creator.github.io/Pronunciation/sentence-practice/entry.html', blockIframe: false }
+                ]
+            },
+            {
+                key: 'write',
+                code: 'WRITE',
+                zh: '寫一寫',
+                en: 'Writing & AI Feedback',
+                radarPoints: '100,55 142,86 126,136 74,136 22,74',
+                links: [
+                    { name: 'Test English - Writing', url: 'https://test-english.com/writing/', blockIframe: false },
+                    { name: 'Write & Improve', url: 'https://writeandimprove.com/', blockIframe: false },
+                    { name: 'Shirley’s Writing Coach', url: 'https://ducj-creator.github.io/Shirley-AI-Writing/version2.html', blockIframe: false }
+                ]
+            }
+        ];
+
+        // 初始化渲染 01 維度卡片
+        function initSkillCards() {
+            const container = document.getElementById('skill-cards');
+            container.innerHTML = skillCategories.map((cat, idx) => `
+                <div class="skill-card ${idx === 0 ? 'active' : ''}" onclick="selectSkill('${cat.key}', this)">
+                    <div class="skill-card-left">
+                        <span class="skill-pill">${cat.code}</span>
+                        <div class="skill-names">
+                            <h3>${cat.zh}</h3>
+                            <span>${cat.en}</span>
+                        </div>
+                    </div>
+                    <div class="skill-count">
+                        <strong>${cat.links.length}</strong>
+                        <small>項資源</small>
+                    </div>
+                </div>
+            `).join('');
+
+            selectSkill('listen', container.children[0]);
+        }
+
+        // 切換維度
+        function selectSkill(key, cardEl) {
+            const category = skillCategories.find(c => c.key === key);
+            if (!category) return;
+
+            document.querySelectorAll('.skill-card').forEach(el => el.classList.remove('active'));
+            if (cardEl) cardEl.classList.add('active');
+
+            document.getElementById('radar-poly').setAttribute('points', category.radarPoints);
+            document.getElementById('step2-label').textContent = `02 選擇「${category.zh}」練習資源（共 ${category.links.length} 項）`;
+
+            const chipsContainer = document.getElementById('resource-chips');
+            chipsContainer.innerHTML = '';
+
+            category.links.forEach((item, idx) => {
+                const chip = document.createElement('div');
+                chip.className = `res-chip ${idx === 0 ? 'active' : ''}`;
+                chip.onclick = () => loadResource(item, chip);
+                chip.innerHTML = `
+                    <span>${item.name}</span>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="ext-icon" title="於新分頁開啟" onclick="event.stopPropagation();">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                `;
+                chipsContainer.appendChild(chip);
+            });
+
+            if (category.links.length > 0) {
+                loadResource(category.links[0], chipsContainer.children[0]);
+            }
+        }
+
+        // 載入單一資源至下方視窗
+        function loadResource(item, chipEl) {
+            document.querySelectorAll('.res-chip').forEach(el => el.classList.remove('active'));
+            if (chipEl) chipEl.classList.add('active');
+
+            const iframe = document.getElementById('main-frame');
+            const fallback = document.getElementById('fallback-overlay');
+            const fallbackBtn = document.getElementById('fallback-btn');
+
+            if (item.blockIframe) {
+                iframe.style.display = 'none';
+                iframe.src = '';
+                fallback.style.display = 'flex';
+                fallbackBtn.href = item.url;
+            } else {
+                fallback.style.display = 'none';
+                iframe.style.display = 'block';
+                iframe.src = item.url;
+            }
+        }
+
+        window.onload = initSkillCards;
+    </script>
+</body>
+</html>
