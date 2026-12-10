@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>杜老師的初三英文加油站 · Shirley's Grade 9 English Gas Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--rust:#B55230;--brick:#8B281C;--slate:#546868;--plum:#7B6682;
+--bg:#F6F2E8;--card:#FFFDF8;--ink:#2E2B26;--mute:#6A645A;--line:#E3DBCB;--disp:#26231F;--amber:#F3C86A;
+--serif:'Baloo 2','Noto Sans TC',sans-serif;--sans:'Noto Sans TC','Baloo 2',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171412;--card:#221F1B;--ink:#F3EFE7;--mute:#B9B2A5;--line:#37312A;--disp:#0F0D0B}}
+:root[data-theme="dark"]{--bg:#171412;--card:#221F1B;--ink:#F3EFE7;--mute:#B9B2A5;--line:#37312A;--disp:#0F0D0B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(50vmax 36vmax at 90% -4%,color-mix(in srgb,var(--rust) 16%,transparent),transparent 70%),radial-gradient(44vmax 30vmax at -6% 40%,color-mix(in srgb,var(--slate) 12%,transparent),transparent 70%);background-attachment:fixed}
+a{color:inherit}button{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--rust);outline-offset:3px}
+.canopy{height:10px;background:var(--rust);border-bottom:3px solid var(--card);box-shadow:0 1px 0 var(--rust)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(36px,5vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+.eyebrow{font:700 12px var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--rust);margin-bottom:14px}
+h1{font:800 clamp(2.5rem,6vw,4.6rem)/1.05 var(--serif);letter-spacing:.01em}
+.lead{margin-top:20px;font-size:1.08rem;max-width:34em}
+.note{margin-top:12px;color:var(--mute);font-size:.95rem;max-width:36em}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--ink);color:var(--card);text-decoration:none;font:700 15px var(--serif);letter-spacing:.06em;padding:14px 26px;border-radius:999px;transition:background .2s,transform .2s}
+.go:hover{background:var(--rust);transform:translateY(-2px)}
+.route{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 26px 22px;box-shadow:0 30px 60px -36px rgba(46,43,38,.45)}
+.route h2{font:700 1.15rem var(--serif)}
+.route .en{font:600 .8rem var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.route ol{list-style:none;position:relative}
+.route ol::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;border-left:2px dashed var(--line)}
+.route li+li{margin-top:6px}
+.route a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:8px 10px 8px 0;border-radius:12px;transition:background .15s}
+.route a:hover{background:color-mix(in srgb,var(--a) 10%,transparent)}
+.route li{counter-increment:r}
+.route a::before{content:counter(r);flex:0 0 32px;height:32px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font:800 14px var(--serif);position:relative;z-index:1}
+.route ol{counter-reset:r}
+.route b{display:block;font-size:.98rem;line-height:1.3}
+.route span{font-size:.85rem;color:var(--mute)}
+
+/* road divider */
+.road{height:4px;margin:0 auto;max-width:1072px;background:repeating-linear-gradient(90deg,var(--ink) 0 28px,transparent 28px 56px);opacity:.16;border-radius:4px}
+
+/* pumps */
+.pumps{padding:clamp(36px,5vw,56px) 0 20px}
+.sec-t{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-t h2{font:800 clamp(1.6rem,3vw,2.1rem) var(--serif)}
+.sec-t span{color:var(--mute);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch}
+.pump{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -34px rgba(46,43,38,.5);opacity:0;transform:translateY(20px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms);scroll-margin-top:20px}
+@keyframes up{to{opacity:1;transform:none}}
+.display{display:flex;align-items:baseline;gap:14px;background:var(--disp);padding:16px 24px 14px;border-bottom:4px solid var(--a)}
+.pl{font:700 11px var(--serif);letter-spacing:.3em;color:color-mix(in srgb,var(--amber) 60%,transparent)}
+.num{font:800 2.2rem/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--amber);text-shadow:0 0 18px color-mix(in srgb,var(--amber) 45%,transparent)}
+.grade{font:600 .85rem var(--serif);letter-spacing:.1em;color:#E9E1CF;margin-left:2px}
+.cnt{margin-left:auto;font:600 .72rem var(--serif);letter-spacing:.12em;text-transform:uppercase;color:#A89F8D}
+.pbody{display:flex;flex-direction:column;flex:1;padding:24px 24px 22px}
+.pbody h2{font:800 1.5rem/1.2 var(--serif)}
+.desc{color:var(--mute);font-size:.95rem;margin:4px 0 18px}
+.nozzles{display:flex;flex-direction:column;gap:10px}
+.nozzle{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--a) 6%,var(--card));border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
+.nozzle:hover{transform:translateX(4px);border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,var(--card));box-shadow:0 10px 22px -16px var(--a)}
+.nozzle .dot{flex:0 0 9px;height:9px;border-radius:50%;background:var(--a)}
+.nozzle .lbl{flex:1;min-width:0}
+.nozzle b{display:block;font-weight:700;font-size:.98rem;line-height:1.35}
+.nozzle .sub{display:block;font-size:.8rem;color:var(--mute);line-height:1.35}
+.nozzle .arrow{opacity:.45;transition:opacity .15s,transform .15s}
+.nozzle:hover .arrow{opacity:1;transform:translate(2px,-2px)}
+.tip{margin-top:auto;padding-top:18px}
+.tip summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--ink);padding:10px 0;border-top:1px solid var(--line)}
+.tip summary::-webkit-details-marker{display:none}
+.tip summary::after{content:"+";margin-left:auto;font:600 1.2rem var(--serif);color:var(--a);transition:transform .2s}
+.tip[open] summary::after{transform:rotate(45deg)}
+.tip p{font-size:.9rem;color:var(--mute);padding:4px 0 2px}
+
+/* notes */
+.notes{padding:40px 0 20px}
+.notes .box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,48px);border-left:6px solid var(--rust)}
+.notes h2{font:800 1.6rem/1.2 var(--serif)}
+.notes .en{font:600 .85rem var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.notes p{color:var(--mute);font-size:.98rem}.notes p+p{margin-top:12px}
+.notes b{color:var(--ink)}
+footer{text-align:center;color:var(--mute);font-size:.9rem;padding:36px 24px calc(120px + env(safe-area-inset-bottom,0px))}
+
+/* tools */
+.tool-dock{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:10px}
+.tool-btn{display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--card);border:0;font:700 14px var(--sans);cursor:pointer;box-shadow:0 14px 28px -12px rgba(0,0,0,.5);transition:background .2s,transform .2s}
+.tool-btn:hover{transform:translateY(-2px)}
+.tool-btn.active{background:var(--rust);color:#fff}
+.tool-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.panel{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));z-index:40;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.panel.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.panel h3{display:flex;justify-content:space-between;align-items:center;font:700 1rem var(--serif);margin-bottom:10px}
+.panel h3 button{background:none;border:0;color:var(--mute);font-size:1rem;cursor:pointer;padding:4px 8px}
+.hint{font-size:.82rem;color:var(--mute);margin-bottom:14px}
+.swatches{display:flex;gap:12px;margin-bottom:14px}
+.swatch{width:32px;height:32px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.swatch.selected{box-shadow:0 0 0 2.5px var(--ink)}
+.clear-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--ink);font-size:.85rem;cursor:pointer}
+.clear-btn:hover{border-color:var(--rust);color:var(--rust)}
+#notepad-area{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:.95rem;background:color-mix(in srgb,var(--card) 70%,var(--bg));color:var(--ink)}
+.save-hint{font-size:.78rem;color:var(--mute);min-height:1.4em;margin-top:6px}
+mark.user-highlight{border-radius:3px;color:inherit;padding:0 1px}
+
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.viewer.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.viewer-bar{display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;border-bottom:1px solid var(--line);background:var(--card)}
+.viewer-bar button{background:var(--ink);color:var(--card);border:0;border-radius:999px;padding:9px 18px;font:700 13px var(--sans);cursor:pointer;white-space:nowrap}
+.viewer-bar button:hover{background:var(--rust)}
+.viewer-title{flex:1;min-width:0;font:700 1rem var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-bar a{font-size:.85rem;white-space:nowrap;text-decoration:none;border-bottom:1px solid var(--rust);color:var(--ink)}
+.viewer-note{font-size:.78rem;color:var(--mute)}
+.viewer-body{flex:1;min-height:0;position:relative}
+.viewer-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+
+@media (max-width:900px){.hero .wrap,.notes .box{grid-template-columns:1fr}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.viewer-note{display:none}}
+@media (max-width:520px){.wrap{padding:0 18px}.tool-btn{width:48px;padding:0;justify-content:center}.tool-btn span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.pump{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="canopy"></div>
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Shirley's Grade 9 English Gas Station</p>
+    <h1>杜老師的<br>初三英文加油站</h1>
+    <p class="lead">四座加油機，備好會考路上要用的每一種燃料 —— 文法、單字、模擬題、托福 Junior，通通加滿。</p>
+    <p class="note">點進連結會在站內視窗打開，右下角的筆記本和螢光筆隨時待命。</p>
+    <a class="go" href="#pumps">開始加油 Fill up ↓</a>
+  </div>
+  <aside class="route" aria-labelledby="rt">
+    <h2 id="rt">建議加油順序</h2><p class="en">Suggested route</p>
+    <ol><li style="--a:var(--rust)"><a href="#pump1"><b>文法加油機</b><span>打好基礎</span></a></li><li style="--a:var(--brick)"><a href="#pump2"><b>詞彙加油機</b><span>擴充單字庫</span></a></li><li style="--a:var(--slate)"><a href="#pump3"><b>會考模擬專區</b><span>週末檢查</span></a></li><li style="--a:var(--plum)"><a href="#pump4"><b>TOEFL Junior 模擬</b><span>挑戰極限</span></a></li></ol>
+  </aside>
+</div></header>
+<div class="road"></div>
+<main class="pumps" id="pumps"><div class="wrap">
+  <div class="sec-t"><h2>四座加油機</h2><span>Four pumps</span></div>
+  <div class="grid">
+<section class="pump" id="pump1" style="--a:var(--rust);--i:0">
+  <div class="display"><span class="pl">PUMP</span><span class="num">01</span><span class="grade">Grammar</span><span class="cnt">5 links</span></div>
+  <div class="pbody"><h2>文法加油機</h2><p class="desc">句型結構、時態變化，通通在這裡打好底。</p>
+  <div class="nozzles"><button class="nozzle" data-url="https://ducj-creator.github.io/Grammar/grammar-platform/" data-title="文法學習平台 Grammar Learning Platform"><span class="dot"></span><span class="lbl"><b>文法學習平台</b><span class="sub">Grammar Learning Platform</span></span><span class="arrow">↗</span></button><button class="nozzle" data-url="https://ducj-creator.github.io/Grammar/music-garden/learning/" data-title="聽歌學文法 Learn Grammar with Songs"><span class="dot"></span><span class="lbl"><b>聽歌學文法</b><span class="sub">Learn Grammar with Songs</span></span><span class="arrow">↗</span></button><button class="nozzle" data-url="https://ducj-creator.github.io/Grammar/cap-grammar/" data-title="文法我會考 CAP Grammar"><span class="dot"></span><span class="lbl"><b>文法我會考</b><span class="sub">CAP Grammar</span></span><span class="arrow">↗</span></button><button class="nozzle" data-url="https://ducj-creator.github.io/Grammar/grammar-platform/irregular/verbs/" data-title="不規則動詞 Irregular Verbs"><span class="dot"></span><span class="lbl"><b>不規則動詞</b><span class="sub">Irregular Verbs</span></span><span class="arrow">↗</span></button><button class="nozzle" data-url="https://ducj-creator.github.io/Grammar/grammar-platform/irregular/nouns/" data-title="不規則名詞 Irregular Nouns"><span class="dot"></span><span class="lbl"><b>不規則名詞</b><span class="sub">Irregular Nouns</span></span><span class="arrow">↗</span></button></div>
+  <details class="tip"><summary>讀書小撇步</summary><p>先弄懂規則變化，再花時間硬背不規則動詞和名詞，記憶會更持久。時態混淆時，回頭看例句，比背規則表更有用。</p></details></div></section>
+<section class="pump" id="pump2" style="--a:var(--brick);--i:1">
+  <div class="display"><span class="pl">PUMP</span><span class="num">02</span><span class="grade">Vocabulary</span><span class="cnt">1 link</span></div>
+  <div class="pbody"><h2>詞彙加油機</h2><p class="desc">單字量就是續航力，一站補滿。</p>
+  <div class="nozzles"><button class="nozzle" data-url="https://ducj-creator.github.io/shirleyvocab.html#home" data-title="Shirley&#x27;s Vocab"><span class="dot"></span><span class="lbl"><b>Shirley's Vocab</b></span><span class="arrow">↗</span></button></div>
+  <details class="tip"><summary>讀書小撇步</summary><p>每天 10 個新單字，用例句記比死背中文意思更有效。忘記時別急著查答案，先猜猜看再對答案，印象會更深。</p></details></div></section>
+<section class="pump" id="pump3" style="--a:var(--slate);--i:2">
+  <div class="display"><span class="pl">PUMP</span><span class="num">03</span><span class="grade">CAP Mock</span><span class="cnt">3 links</span></div>
+  <div class="pbody"><h2>會考模擬專區</h2><p class="desc">聽力、文法詞彙、閱讀，會考前的最後檢查站。</p>
+  <div class="nozzles"><button class="nozzle" data-url="https://ducj-creator.github.io/Standard-Tests/cap/listening.html" data-title="CAP Listening 會考聽力"><span class="dot"></span><span class="lbl"><b>會考聽力</b><span class="sub">CAP Listening</span></span><span class="arrow">↗</span></button><button class="nozzle" data-url="https://ducj-creator.github.io/Standard-Tests/cap/vocabulary-grammar.html" data-title="CAP Grammar &amp; Vocabulary 會考文法與詞彙"><span class="dot"></span><span class="lbl"><b>會考文法與詞彙</b><span class="sub">CAP Grammar &amp; Vocabulary</span></span><span class="arrow">↗</span></button><button class="nozzle" data-url="https://ducj-creator.github.io/Standard-Tests/cap/reading.html" data-title="CAP Reading 會考閱讀"><span class="dot"></span><span class="lbl"><b>會考閱讀</b><span class="sub">CAP Reading</span></span><span class="arrow">↗</span></button></div>
+  <details class="tip"><summary>讀書小撇步</summary><p>模擬考重點不是分數，是找出錯誤類型。錯題本比正確率更重要，把每次錯的原因寫下來，下次才不會再犯。</p></details></div></section>
+<section class="pump" id="pump4" style="--a:var(--plum);--i:3">
+  <div class="display"><span class="pl">PUMP</span><span class="num">04</span><span class="grade">TOEFL Junior Mock</span><span class="cnt">1 link</span></div>
+  <div class="pbody"><h2>TOEFL Junior 模擬</h2><p class="desc">想挑戰更高等級？加滿高級油，衝向國際。</p>
+  <div class="nozzles"><button class="nozzle" data-url="https://ducj-creator.github.io/TFJ-Mock/" data-title="TOEFL Junior Mock 中級托福模擬"><span class="dot"></span><span class="lbl"><b>中級托福模擬</b><span class="sub">TOEFL Junior Mock</span></span><span class="arrow">↗</span></button></div>
+  <details class="tip"><summary>讀書小撇步</summary><p>TOEFL Junior 的閱讀篇幅比會考長，先練習抓段落主旨，不用每個字都懂，掌握大意才是關鍵。</p></details></div></section>
+  </div>
+</div></main>
+<section class="notes"><div class="wrap"><div class="box">
+  <div><h2>站長小叮嚀</h2><p class="en">A Few Notes from Shirley</p></div>
+  <div>
+    <p>會考英文考的不是死背，而是<b>看得懂、聽得懂、反應得快</b>。每天花 20 分鐘在這個加油站走一圈，比考前一週熬夜臨時抱佛腳更有用。</p>
+    <p>覺得某個觀念很重要嗎？選取這段文字，用右下角的螢光筆畫起來；有臨時想到的問題，也可以直接打開筆記本記下來，下次上課問杜老師。</p>
+  </div>
+</div></div></section>
+<footer>加滿油，準備衝刺會考！Fill up and go get that CAP score.</footer>
+
+<div class="tool-dock">
+  <button class="tool-btn" id="highlighter-btn" aria-pressed="false" title="螢光筆 Highlighter"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2L16 5l3 3L8.2 18.8 4 20z"/><path d="M13.5 7.5l3 3"/></svg><span>螢光筆</span></button>
+  <button class="tool-btn" id="notepad-btn" title="筆記本 Notepad"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h4"/></svg><span>筆記本</span></button>
+</div>
+<div class="panel" id="highlighter-panel">
+  <h3>螢光筆 Highlighter <button id="close-highlighter" aria-label="關閉">✕</button></h3>
+  <p class="hint">開啟後，在「加油站」主頁上用滑鼠選取文字即可畫記重點。連結頁面內容因跨網域安全限制無法畫記，可改用筆記本記下重點。</p>
+  <div class="swatches">
+    <button class="swatch selected" style="background:#F3D48A" data-color="#F3D48A" aria-label="黃色螢光"></button>
+    <button class="swatch" style="background:#E7B79A" data-color="#E7B79A" aria-label="橘色螢光"></button>
+    <button class="swatch" style="background:#C9DCD3" data-color="#C9DCD3" aria-label="綠色螢光"></button>
+    <button class="swatch" style="background:#DCCBE0" data-color="#DCCBE0" aria-label="紫色螢光"></button>
+  </div>
+  <button class="clear-btn" id="clear-highlights">清除全部畫記</button>
+</div>
+<div class="panel" id="notepad-panel">
+  <h3>筆記本 Notepad <button id="close-notepad" aria-label="關閉">✕</button></h3>
+  <textarea id="notepad-area" placeholder="寫下今天想加強的文法、單字或錯題筆記…"></textarea>
+  <div class="save-hint" id="notepad-status"></div>
+</div>
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="viewer-bar">
+    <button id="viewer-back">← 返回加油站</button>
+    <span class="viewer-title" id="viewer-title"></span>
+    <span class="viewer-note">畫面沒出現？請用右側連結</span>
+    <a id="viewer-newtab" href="#" target="_blank" rel="noopener">在新分頁開啟 ↗</a>
+  </div>
+  <div class="viewer-body"><iframe id="viewer-frame" title="連結內容" loading="lazy"></iframe></div>
+</div>
+<script>
+  // in-page viewer
+  const viewer = document.getElementById('viewer');
+  const viewerFrame = document.getElementById('viewer-frame');
+  const viewerTitle = document.getElementById('viewer-title');
+  const viewerNewTab = document.getElementById('viewer-newtab');
+  function openViewer(url, title){
+    viewerTitle.textContent = title || '連結內容';
+    viewerFrame.src = url;
+    viewerNewTab.href = url;
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden','false');
+  }
+  function closeViewer(){
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden','true');
+    viewerFrame.src = 'about:blank';
+  }
+  document.getElementById('viewer-back').addEventListener('click', closeViewer);
+  document.querySelectorAll('.nozzle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const url = btn.getAttribute('data-url');
+      if(url) openViewer(url, btn.getAttribute('data-title'));
+    });
+  });
+
+  // floating panels
+  const notepadBtn = document.getElementById('notepad-btn');
+  const notepadPanel = document.getElementById('notepad-panel');
+  const highlighterBtn = document.getElementById('highlighter-btn');
+  const highlighterPanel = document.getElementById('highlighter-panel');
+  function closeAllPanels(){ notepadPanel.classList.remove('open'); highlighterPanel.classList.remove('open'); }
+  notepadBtn.addEventListener('click', ()=>{
+    const willOpen = !notepadPanel.classList.contains('open');
+    closeAllPanels();
+    if(willOpen) notepadPanel.classList.add('open');
+  });
+  document.getElementById('close-notepad').addEventListener('click', ()=> notepadPanel.classList.remove('open'));
+  document.getElementById('close-highlighter').addEventListener('click', ()=> highlighterPanel.classList.remove('open'));
+
+  // notepad persistence (localStorage, guarded: works on published pages)
+  const notepadArea = document.getElementById('notepad-area');
+  const notepadStatus = document.getElementById('notepad-status');
+  const NOTE_KEY = 'gas-station-notes';
+  let saveTimer = null;
+  try{
+    const saved = localStorage.getItem(NOTE_KEY);
+    if(typeof saved === 'string') notepadArea.value = saved;
+  }catch(e){}
+  notepadArea.addEventListener('input', ()=>{
+    notepadStatus.textContent = '儲存中…';
+    if(saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(()=>{
+      try{
+        localStorage.setItem(NOTE_KEY, notepadArea.value);
+        notepadStatus.textContent = '已自動儲存 ✓';
+      }catch(e){
+        notepadStatus.textContent = '此瀏覽器無法儲存，請自行複製備份';
+      }
+    }, 500);
+  });
+
+  // highlighter
+  let highlightMode = false;
+  let currentColor = '#F3D48A';
+  document.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click', ()=>{
+      document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('selected'));
+      sw.classList.add('selected');
+      currentColor = sw.getAttribute('data-color');
+    });
+  });
+  highlighterBtn.addEventListener('click', ()=>{
+    const willOpen = !highlighterPanel.classList.contains('open');
+    closeAllPanels();
+    if(willOpen) highlighterPanel.classList.add('open');
+    highlightMode = !highlightMode;
+    highlighterBtn.classList.toggle('active', highlightMode);
+    highlighterBtn.setAttribute('aria-pressed', String(highlightMode));
+    document.body.style.cursor = highlightMode ? 'text' : '';
+  });
+  function applyHighlight(){
+    const sel = window.getSelection();
+    if(!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if(range.collapsed) return;
+    const c = range.commonAncestorContainer;
+    if(highlighterPanel.contains(c) || notepadPanel.contains(c) || viewer.contains(c)) return;
+    const mark = document.createElement('mark');
+    mark.className = 'user-highlight';
+    mark.style.backgroundColor = currentColor;
+    try{ range.surroundContents(mark); }
+    catch(e){ mark.appendChild(range.extractContents()); range.insertNode(mark); }
+    sel.removeAllRanges();
+  }
+  document.addEventListener('mouseup', ()=>{ if(highlightMode) setTimeout(applyHighlight, 0); });
+  document.getElementById('clear-highlights').addEventListener('click', ()=>{
+    document.querySelectorAll('mark.user-highlight').forEach(m=>{
+      const p = m.parentNode;
+      while(m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+      p.normalize();
+    });
+  });
+
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(viewer.classList.contains('open')) closeViewer(); else closeAllPanels(); } });
+</script>
+</body>
+</html>
