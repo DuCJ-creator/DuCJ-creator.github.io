@@ -80,7 +80,7 @@
       margin: 0;
       border: .25mm dashed #64748b;
       background: #fff;
-      overflow: visible; /* 內容過多時直接溢出，不撐大標籤 */
+      overflow: hidden; /* 內容過多時裁切在標籤內，避免列印溢出成第二頁 */
       break-inside: avoid;
       contain: layout; /* 固定格子排版，內容不回推格線 */
     }
@@ -92,7 +92,7 @@
       font-size: 8.5pt;
       line-height: 1.18;
       color: #0f172a;
-      overflow: visible;
+      overflow: hidden;
       white-space: normal;
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -224,7 +224,7 @@
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
-        overflow: visible !important;
+        overflow: hidden !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -244,13 +244,14 @@
         margin: 0 !important;
         padding: 0 !important;
         box-shadow: none !important;
-        overflow: visible !important;
+        overflow: hidden !important;
         transform: none !important;
       }
 
       .label-grid {
         width: var(--page-width) !important;
         height: var(--page-height) !important;
+        overflow: hidden !important;
       }
     }
   </style>
