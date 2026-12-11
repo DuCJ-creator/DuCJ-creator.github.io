@@ -69,7 +69,8 @@ summary small{margin-left:auto;font-family:'DM Sans',sans-serif;font-weight:400;
 .wb:hover{background:rgba(255,255,255,.2)}
 .wb.x:hover{background:var(--burgundy-bright)}
 .body{flex:1;position:relative;background:#101c33}
-.body iframe{position:absolute;inset:0;width:100%;height:100%;border:none;background:transparent}
+.body{overflow:hidden}
+.body iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:none;background:transparent;transform-origin:0 0}
 .body .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.9rem}
 .shield{position:absolute;inset:0;z-index:2;display:none}
 .win:not(.focus) .shield{display:block}
@@ -245,12 +246,14 @@ function initNote(w,el){
   fz.children[0].onclick=()=>{w.fs=Math.max(14,w.fs-4);setF();save()};
   fz.children[1].onclick=()=>{w.fs=Math.min(160,w.fs+4);setF();save()};
   ta.value=w.text||'';ta.oninput=()=>{w.text=ta.value;save()};
-  el.querySelector('[data-a=new]').remove();
+  ['new','zo','zi'].forEach(a=>el.querySelector('[data-a='+a+']').remove());
 }
 function kill(w){const f=w.el.querySelector('iframe');if(f)f.src='about:blank';w.el.remove()}
 function buildEl(w){
   const el=document.createElement('div');el.className='win';el.style.setProperty('--c',w.c);
   el.innerHTML=`<div class="bar"><div class="t"></div>
+    <button class="wb" data-a="zo" title="縮小內容（可看到更多）">⊖</button>
+    <button class="wb" data-a="zi" title="放大內容">⊕</button>
     <button class="wb" data-a="new" title="新分頁開啟">↗</button>
     <button class="wb" data-a="min" title="縮小">–</button>
     <button class="wb" data-a="max" title="放大/還原">▢</button>
@@ -268,12 +271,24 @@ function buildEl(w){
     if(a==='min'){w.min=true;if(focused===w)focused=null;layout();render()}
     if(a==='max'){w.max=!w.max;focus(w);render()}
     if(a==='new')window.open(w.url,'_blank');
+    if(a==='zo'){w.zm=Math.max(.4,+((w.zm||1)-.1).toFixed(2));fit(w);save()}
+    if(a==='zi'){w.zm=Math.min(2,+((w.zm||1)+.1).toFixed(2));fit(w);save()}
   });
   const bar=el.querySelector('.bar');
   bar.ondblclick=e=>{if(e.target===bar||e.target.closest('.t')){w.max=!w.max;render()}};
   bar.onpointerdown=e=>{if(e.target.closest('.wb')||w.max)return;startDrag(e,w,'move',bar)};
   el.querySelectorAll('.rz').forEach(r=>r.onpointerdown=e=>startDrag(e,w,r.dataset.d,r));
   w.el=el;canvas.appendChild(el);
+  if(w.kind!=='note'){new ResizeObserver(()=>fit(w)).observe(el.querySelector('.body'));fit(w)}
+}
+/* 自動縮放：iframe 以「橫向虛擬視窗」(至少 MW×MH) 渲染，再縮放填滿視窗，免捲動即可看到完整內容 */
+const MW=1000,MH=720;
+function fit(w){
+  if(!w.el||w.kind==='note')return;
+  const b=w.el.querySelector('.body'),f=b.querySelector('iframe'),W=b.clientWidth,H=b.clientHeight;
+  if(!W||!H)return;
+  const s=Math.min(1,W/MW,H/MH)*(w.zm||1);
+  f.style.width=(W/s)+'px';f.style.height=(H/s)+'px';f.style.transform='scale('+s+')';
 }
 function closeWin(w){
   kill(w);
@@ -375,7 +390,7 @@ function render(){
 }
 
 /* ---------- Persist ---------- */
-const strip=({kind,en,cn,url,c,x,y,w,h,min,max,z,text,nc,fs})=>({kind,en,cn,url,c,x,y,w,h,min,max,z,text,nc,fs});
+const strip=({kind,en,cn,url,c,x,y,w,h,min,max,z,text,nc,fs,zm})=>({kind,en,cn,url,c,x,y,w,h,min,max,z,text,nc,fs,zm});
 function save(){
   try{localStorage.setItem('shirleyToolbox2',JSON.stringify({mode,side:side.classList.contains('hidden'),
     wins:wins.map(strip)}))}catch(e){}
