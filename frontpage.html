@@ -4,109 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shirley Du · 英文學習與教學入口</title>
-<meta name="description" content="Tr. Shirley Du 杜老師英文學習與教學工具入口：學生與老師依身分選擇進入。">
+<meta name="description" content="Tr. Shirley Du 杜老師英文學習與教學工具入口。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --wine:#6e1423; --wine-deep:#4d0d18; --gold:#b89a5a; --gold-soft:#d8c08a;
   --bg:#f6f1e7; --card:#fffdf8; --ink:#2b2118; --mute:#6f6152; --line:#ddd2bc;
-  --open:#2e6b4f; --locked:#9a5b13; --teacher:#6e1423;
   --serif:"Cormorant Garamond","Noto Serif TC",serif;
   --sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* ── top bar ─────────────────────────────── */
 .topbar{background:linear-gradient(180deg,var(--wine),var(--wine-deep));color:#f3e9d2}
-.topbar-in{max-width:1120px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 28px 16px;
-  display:flex;align-items:center;gap:14px}
-.crest{flex:none;width:38px;height:38px;border:1px solid var(--gold-soft);display:grid;place-items:center;
-  font:600 20px var(--serif);color:var(--gold-soft)}
-.brand{font:600 1.25rem var(--serif);letter-spacing:.04em;line-height:1.2}
-.brand small{display:block;font:500 11px var(--sans);letter-spacing:.28em;color:var(--gold-soft);text-transform:uppercase}
-.topbar .who{margin-left:auto;font-size:13px;letter-spacing:.14em;color:#e8dcc0;white-space:nowrap}
+.topbar-in{max-width:1120px;margin:0 auto;padding:calc(13px + env(safe-area-inset-top,0px)) 28px 13px;
+  display:flex;align-items:center;gap:12px}
+.crest{flex:none;width:34px;height:34px;border:1px solid var(--gold-soft);display:grid;place-items:center;
+  font:600 18px var(--serif);color:var(--gold-soft)}
+.brand{font:600 1.15rem var(--serif);letter-spacing:.04em;line-height:1.15}
+.brand small{display:block;font:500 10px var(--sans);letter-spacing:.28em;color:var(--gold-soft);text-transform:uppercase}
 
-/* ── hero ────────────────────────────────── */
-.hero{max-width:1120px;margin:0 auto;padding:44px 28px 8px;text-align:center}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--wine)}
-h1{font:700 clamp(2.1rem,4.6vw,3.2rem)/1.25 var(--serif);margin:12px 0 6px;color:var(--wine-deep)}
-h1 .en{display:block;font:italic 500 clamp(1.15rem,2.2vw,1.5rem) var(--serif);color:var(--gold);letter-spacing:.06em;margin-top:4px}
-.lead{color:var(--mute);font-size:15.5px;max-width:56ch;margin:10px auto 0}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 4px}
-.legend span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
-  border-radius:999px;padding:7px 16px;font-size:13px;font-weight:500}
-.dot{width:9px;height:9px;border-radius:50%;flex:none}
-.dot.open{background:var(--open)} .dot.locked{background:var(--locked)} .dot.teacher{background:var(--teacher)}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 28px 36px}
+h1{font:700 clamp(1.9rem,3.6vw,2.6rem)/1.25 var(--serif);color:var(--wine-deep);text-align:center}
+h1 .en{display:block;font:italic 500 1.05rem var(--serif);color:var(--gold);letter-spacing:.08em;margin-top:2px}
 
-/* ── sections ────────────────────────────── */
-.wrap{max-width:1120px;margin:0 auto;padding:26px 28px 10px}
-.sec-h{display:flex;align-items:baseline;gap:16px;margin:30px 0 18px}
-.sec-h .no{font:italic 600 20px var(--serif);color:var(--gold)}
-.sec-h h2{font:700 1.45rem var(--serif);color:var(--wine-deep);letter-spacing:.05em;white-space:nowrap}
-.sec-h h2 small{font:italic 500 1rem var(--serif);color:var(--mute);letter-spacing:.08em;margin-left:10px}
-.sec-h::after{content:"";flex:1;border-top:1px solid var(--line);transform:translateY(-4px)}
+.sec{display:flex;align-items:center;gap:14px;margin:30px 0 14px}
+.sec h2{font:700 1.05rem var(--sans);letter-spacing:.18em;color:var(--wine);white-space:nowrap}
+.sec::after{content:"";flex:1;border-top:1px solid var(--line)}
 
-/* ── featured: Surely Do ─────────────────── */
-.feature{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;text-decoration:none;
-  background:linear-gradient(120deg,var(--wine) 0%,var(--wine-deep) 78%);color:#f6eeda;
-  border:1px solid var(--gold);box-shadow:0 24px 48px -28px rgba(77,13,24,.55);transition:transform .25s,box-shadow .25s}
-.feature:hover{transform:translateY(-3px);box-shadow:0 30px 56px -28px rgba(77,13,24,.65)}
-.feature .main{padding:34px 38px}
-.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.22em;padding:5px 13px;border:1px solid var(--gold-soft);color:var(--gold-soft)}
-.feature h3{font:600 clamp(1.7rem,3.2vw,2.3rem)/1.3 var(--serif);margin:16px 0 4px}
-.feature h3 .zh{font-weight:700}
-.feature .desc{color:#e6d9bd;font-size:15px;max-width:44ch}
-.feature .side{border-left:1px solid rgba(216,192,138,.4);padding:34px 32px;display:flex;flex-direction:column;justify-content:center;gap:18px;
-  background:rgba(0,0,0,.14)}
-.access{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.7}
-.access .dot{margin-top:8px}
-.access b{color:#fff}
-.go{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:var(--gold);color:#2b1d05;
-  font-weight:700;font-size:14px;letter-spacing:.12em;padding:12px 26px;transition:background .2s}
-.feature:hover .go{background:var(--gold-soft)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.grid .card{grid-column:span 2}
+.grid .card:nth-child(4),.grid .card:nth-child(5){grid-column:span 3}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.two .card{grid-column:auto}
+.card{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:104px;
+  background:var(--card);border:1px solid var(--line);padding:20px 52px 20px 24px;text-decoration:none;
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18px 34px -24px rgba(43,33,24,.45)}
+.card .name{font:600 1.28rem/1.35 var(--serif);color:var(--wine-deep)}
+.card .name .zh{font-weight:700}
+.card .note{margin-top:6px;font-size:13px;line-height:1.6;color:var(--mute)}
+.card .note b{color:var(--wine)}
+.card .arrow{position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  font:600 22px var(--serif);color:var(--gold);transition:transform .2s}
+.card:hover .arrow{transform:translateY(-50%) translateX(4px)}
+.card.main{background:linear-gradient(120deg,var(--wine),var(--wine-deep));border-color:var(--gold)}
+.card.main .name{color:#f6eeda}
+.card.main .note{color:#e6d9bd}
+.card.main .note b{color:#fff}
 
-/* ── cards ───────────────────────────────── */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);padding:26px 28px 24px;
-  text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 22px 42px -28px rgba(43,33,24,.45)}
-.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.card .cat{color:var(--wine)}
-.card .aud{color:var(--mute);letter-spacing:.14em}
-.card h3{font:600 1.42rem/1.35 var(--serif);color:var(--wine-deep);margin:12px 0 2px}
-.card h3 .zh{font-weight:700}
-.card .desc{color:var(--mute);font-size:14.5px;flex:1;margin:6px 0 18px}
-.card .access{border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--ink)}
-.card .access b{color:var(--wine-deep)}
-.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
-.card .enter{font-weight:700;font-size:13.5px;letter-spacing:.14em;color:var(--wine)}
-.card .arrow{font:600 20px var(--serif);color:var(--gold);transition:transform .25s}
-.card:hover .arrow{transform:translateX(5px)}
+footer{max-width:1120px;margin:0 auto;padding:0 28px calc(30px + env(safe-area-inset-bottom,0px));
+  color:var(--mute);font-size:12.5px;letter-spacing:.12em;text-align:center}
 
-/* ── footer ──────────────────────────────── */
-footer{max-width:1120px;margin:44px auto 0;padding:26px 28px calc(44px + env(safe-area-inset-bottom,0px));
-  border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
-  color:var(--mute);font-size:12.5px;letter-spacing:.12em}
-
-@media (max-width:820px){
-  .feature{grid-template-columns:1fr}
-  .feature .side{border-left:0;border-top:1px solid rgba(216,192,138,.4)}
-  .grid{grid-template-columns:1fr}
-  .topbar .who{display:none}
-}
-@media (max-width:480px){
-  .hero,.wrap,footer{padding-left:18px;padding-right:18px}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card,.grid .card:nth-child(4),.grid .card:nth-child(5){grid-column:auto}}
+@media (max-width:560px){
+  .grid,.grid.two{grid-template-columns:1fr}
+  .wrap{padding:26px 18px 28px}
   .topbar-in{padding-left:18px;padding-right:18px}
-  .feature .main,.feature .side{padding:26px 24px}
-  .card{padding:22px 22px 20px}
+  .card{min-height:88px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -115,99 +76,53 @@ footer{max-width:1120px;margin:44px auto 0;padding:26px 28px calc(44px + env(saf
   <div class="topbar-in">
     <span class="crest" aria-hidden="true">S</span>
     <div class="brand">Shirley Du<small>Teaching Studio</small></div>
-    <div class="who">學生與老師 · 學習與教學入口</div>
   </div>
 </div>
 
-<header class="hero">
-  <p class="eyebrow">English Learning &amp; Teaching Portal</p>
-  <h1>英文學習與教學入口<span class="en">For students &amp; teachers</span></h1>
-  <p class="lead">單字、寫作、測驗與教學工具都在這裡。請依你的身分選擇入口，卡片上會註明是否需要登入。</p>
-  <div class="legend" aria-label="登入方式說明">
-    <span><i class="dot open"></i>向所有用戶開放</span>
-    <span><i class="dot locked"></i>需帳號密碼登入</span>
-    <span><i class="dot teacher"></i>忠信教師專用</span>
-  </div>
-</header>
-
 <main class="wrap">
+  <h1>英文學習與教學入口<span class="en">For students &amp; teachers</span></h1>
 
-  <!-- 1 ─ 所有用戶 -->
-  <div class="sec-h"><span class="no">01</span><h2>所有用戶<small>Open to Everyone</small></h2></div>
-  <a class="feature" href="https://shirley-du-app.vercel.app/" target="_blank" rel="noopener">
-    <div class="main">
-      <span class="badge">主平台 MAIN PLATFORM</span>
-      <h3>Tr. Shirley Du <span class="zh">英文 Surely Do</span></h3>
-      <p class="desc">英文學習與教學主平台，Surely Do 系列的入口。</p>
-    </div>
-    <div class="side">
-      <p class="access"><i class="dot open"></i><span><b>向所有用戶開放</b>，登入後可解鎖更多學習內容並紀錄學習進程。</span></p>
-      <span class="go">進入主平台 →</span>
-    </div>
-  </a>
-
-  <!-- 2 ─ 學生 -->
-  <div class="sec-h"><span class="no">02</span><h2>學生入口<small>For Students</small></h2></div>
+  <div class="sec"><h2>所有人可用</h2></div>
   <div class="grid">
-
-    <a class="card" href="https://ducj-creator.github.io/textbook-site/index.html" target="_blank" rel="noopener">
-      <div class="meta"><span class="cat">高中課程 Textbook</span><span class="aud">高中班級</span></div>
-      <h3>Shirley Du <span class="zh">老師的高中英文充電站</span></h3>
-      <p class="desc">高中英文課本配套線上教材：單字片語、文法句型與學習進度，一站補齊。</p>
-      <p class="access"><i class="dot locked"></i><span><b>杜老師高中班級學生登入使用</b>（用戶名和密碼需來自杜老師）。</span></p>
-      <div class="row"><span class="enter">進入網站</span><span class="arrow">→</span></div>
+    <a class="card main" href="https://shirley-du-app.vercel.app/" target="_blank" rel="noopener">
+      <span class="name">Tr. Shirley Du <span class="zh">英文 Surely Do</span></span>
+      <span class="note"><b>向所有用戶開放</b>，登入後可解鎖更多學習內容並紀錄學習進程。</span>
+      <span class="arrow">→</span>
     </a>
-
     <a class="card" href="https://ducj-creator.github.io/shirleyvocab.html#home" target="_blank" rel="noopener">
-      <div class="meta"><span class="cat">單字 Vocabulary</span><span class="aud">學生</span></div>
-      <h3>Shirley's Vocab <span class="zh">單字綜合練習平台</span></h3>
-      <p class="desc">多元題型的單字練習，系統化累積字彙實力。</p>
-      <div class="row"><span class="enter">進入網站</span><span class="arrow">→</span></div>
+      <span class="name">Shirley's Vocab <span class="zh">單字綜合練習平台</span></span>
+      <span class="arrow">→</span>
     </a>
-
     <a class="card" href="https://ducj-creator.github.io/CAPGAS.html" target="_blank" rel="noopener">
-      <div class="meta"><span class="cat">會考 Exam</span><span class="aud">初三學生</span></div>
-      <h3>CAP English <span class="zh">初三英文加油站</span></h3>
-      <p class="desc">國三會考衝刺：題型演練與重點複習。</p>
-      <div class="row"><span class="enter">進入網站</span><span class="arrow">→</span></div>
+      <span class="name">CAP English <span class="zh">初三英文加油站</span></span>
+      <span class="arrow">→</span>
     </a>
-
     <a class="card" href="https://ducj-creator.github.io/Shirley-AI-Writing/gsattw.html" target="_blank" rel="noopener">
-      <div class="meta"><span class="cat">寫作 Writing</span><span class="aud">高中學生</span></div>
-      <h3>Shirley's GSAT T&amp;W <span class="zh">翻譯／寫作選修課</span></h3>
-      <p class="desc">學測翻譯與寫作訓練，含 AI 輔助批改。</p>
-      <div class="row"><span class="enter">進入網站</span><span class="arrow">→</span></div>
+      <span class="name">Shirley's GSAT T&amp;W <span class="zh">翻譯／寫作選修課</span></span>
+      <span class="arrow">→</span>
     </a>
-
-  </div>
-
-  <!-- 3 ─ 教師 -->
-  <div class="sec-h"><span class="no">03</span><h2>教師入口<small>For Teachers</small></h2></div>
-  <div class="grid">
-
-    <a class="card" href="https://script.google.com/a/macros/chhs.hcc.edu.tw/s/AKfycbzgurpTFuXPlWlBhV9bJ8_E6aiGUTUUxIOifkv1abOLg6AgV39vZ5xWdtlv0tXL2XU9_g/exec" target="_blank" rel="noopener">
-      <div class="meta"><span class="cat">教師 Teacher</span><span class="aud">忠信教師</span></div>
-      <h3>iVocab for CHHS Teachers</h3>
-      <p class="desc">忠信教師專用的單字管理與教學工具。</p>
-      <p class="access"><i class="dot teacher"></i><span><b>忠信教師雲端帳號登入。</b></span></p>
-      <div class="row"><span class="enter">進入網站</span><span class="arrow">→</span></div>
-    </a>
-
     <a class="card" href="https://ducj-creator.github.io/toolbox.html" target="_blank" rel="noopener">
-      <div class="meta"><span class="cat">教師 Teacher</span><span class="aud">忠信教師</span></div>
-      <h3>Shirley's Teaching Tools <span class="zh">教學工具</span></h3>
-      <p class="desc">忠信老師的教學輔助：大屏工作台，可同時開啟多個課堂工具。</p>
-      <div class="row"><span class="enter">進入網站</span><span class="arrow">→</span></div>
+      <span class="name">Shirley's Teaching Tools <span class="zh">教學工具</span></span>
+      <span class="arrow">→</span>
     </a>
-
   </div>
 
+  <div class="sec"><h2>需登入</h2></div>
+  <div class="grid two">
+    <a class="card" href="https://ducj-creator.github.io/textbook-site/index.html" target="_blank" rel="noopener">
+      <span class="name">Shirley Du <span class="zh">老師的高中英文充電站</span></span>
+      <span class="note"><b>杜老師高中班級學生登入使用</b>（用戶名和密碼需來自杜老師）。</span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://script.google.com/a/macros/chhs.hcc.edu.tw/s/AKfycbzgurpTFuXPlWlBhV9bJ8_E6aiGUTUUxIOifkv1abOLg6AgV39vZ5xWdtlv0tXL2XU9_g/exec" target="_blank" rel="noopener">
+      <span class="name">iVocab for CHHS Teachers</span>
+      <span class="note"><b>忠信教師雲端帳號登入。</b></span>
+      <span class="arrow">→</span>
+    </a>
+  </div>
 </main>
 
-<footer>
-  <span>© Tr. Shirley Du 杜老師</span>
-  <span>English Learning &amp; Teaching Tools</span>
-</footer>
+<footer>© Tr. Shirley Du 杜老師</footer>
 
 </body>
 </html>
