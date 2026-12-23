@@ -41,6 +41,10 @@ h1 .en{display:block;font:italic 500 1.05rem var(--serif);color:var(--gold);lett
 .grid .card:nth-child(4),.grid .card:nth-child(5){grid-column:span 3}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid.two .card{grid-column:auto}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.three .card{grid-column:auto;min-height:92px}
+.grid.three .card:last-child{grid-column:span 3}
+.grid.three .card .name{font-size:1.12rem}
 .card{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:104px;
   background:var(--card);border:1px solid var(--line);padding:20px 52px 20px 24px;text-decoration:none;
   transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -60,9 +64,9 @@ h1 .en{display:block;font:italic 500 1.05rem var(--serif);color:var(--gold);lett
 footer{max-width:1120px;margin:0 auto;padding:0 28px calc(30px + env(safe-area-inset-bottom,0px));
   color:var(--mute);font-size:12.5px;letter-spacing:.12em;text-align:center}
 
-@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card,.grid .card:nth-child(4),.grid .card:nth-child(5){grid-column:auto}}
+@media (max-width:860px){.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card,.grid .card:nth-child(4),.grid .card:nth-child(5),.grid.three .card:last-child{grid-column:auto}}
 @media (max-width:560px){
-  .grid,.grid.two{grid-template-columns:1fr}
+  .grid,.grid.two,.grid.three{grid-template-columns:1fr}
   .wrap{padding:26px 18px 28px}
   .topbar-in{padding-left:18px;padding-right:18px}
   .card{min-height:88px}
@@ -83,7 +87,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 28px calc(30px + env(safe-area-i
   <h1>英文學習與教學入口<span class="en">For students &amp; teachers</span></h1>
 
   <div class="sec"><h2>所有人可用</h2></div>
-  <div class="grid two">
+  <div class="grid three">
     <a class="card" href="https://ducj-creator.github.io/shirleyvocab.html#home" target="_blank" rel="noopener">
       <span class="name">Shirley's Vocab <span class="zh">單字綜合練習平台</span></span>
       <span class="arrow">→</span>
@@ -98,6 +102,18 @@ footer{max-width:1120px;margin:0 auto;padding:0 28px calc(30px + env(safe-area-i
     </a>
     <a class="card" href="https://ducj-creator.github.io/toolbox.html" target="_blank" rel="noopener">
       <span class="name">Shirley's Teaching Tools <span class="zh">教學工具</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://frp-events.ducj.workers.dev/" target="_blank" rel="noopener">
+      <span class="name">FRP Events <span class="zh">活動</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://frp-courses.ducj.workers.dev/" target="_blank" rel="noopener">
+      <span class="name">FRP Courses <span class="zh">雙語課程</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/events/chhsmonthly/" target="_blank" rel="noopener">
+      <span class="name">CHHS Monthly <span class="zh">忠信英文月刊</span></span>
       <span class="arrow">→</span>
     </a>
   </div>
