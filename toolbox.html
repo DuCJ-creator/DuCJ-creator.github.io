@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shirley's Toolbox · 大屏工作台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --denim:#1B3A6B;--denim-deep:#0f2444;--denim-mid:#244d8a;
-  --burgundy:#7B1C35;--burgundy-deep:#540f22;--burgundy-bright:#b82d4d;
-  --gold:#c9a84c;--gold-light:#e2c47a;--white:#fff;
+  --denim:#3A2630;--denim-deep:#1F141B;--denim-mid:#4A3040;
+  --burgundy:#6E1423;--burgundy-deep:#4D0D18;--burgundy-bright:#9C2B42;
+  --gold:#B89A5A;--gold-light:#D8C08A;--white:#fff;
   --side:300px;
 }
 html,body{height:100%;overflow:hidden}
-body{background:var(--denim-deep);color:var(--white);font-family:'DM Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:16px;display:flex}
+body{background:var(--denim-deep);color:var(--white);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:16px;display:flex}
 button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 
 /* ---------- Sidebar ---------- */
 .side{width:var(--side);flex-shrink:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--burgundy-deep),var(--denim-deep) 38%);border-right:2px solid var(--gold);transition:margin-left .25s}
 .side.hidden{margin-left:calc(var(--side) * -1)}
-.brand{padding:18px 18px 12px;border-bottom:1px solid rgba(201,168,76,.3)}
-.brand b{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;line-height:1.1;display:block}
+.brand{padding:18px 18px 12px;border-bottom:1px solid rgba(184,154,90,.3)}
+.brand b{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:1.55rem;font-weight:900;line-height:1.1;display:block}
 .brand b i{color:var(--gold-light);font-weight:400}
 .brand span{font-size:.8rem;color:rgba(255,255,255,.55)}
 .search{margin:12px 14px 4px;padding:10px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--white);font:inherit;width:calc(100% - 28px)}
@@ -30,24 +30,24 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 .search:focus{outline:2px solid var(--gold);border-color:transparent}
 .list{flex:1;overflow-y:auto;padding:8px 10px 20px}
 details{margin-top:8px}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:6px;border-left:4px solid var(--c);background:rgba(255,255,255,.06);font-family:'Playfair Display',serif;font-weight:700;font-size:1rem}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:6px;border-left:4px solid var(--c);background:rgba(255,255,255,.06);font-family:'Cormorant Garamond','Noto Serif TC',serif;font-weight:700;font-size:1rem}
 summary::-webkit-details-marker{display:none}
-summary small{margin-left:auto;font-family:'DM Sans',sans-serif;font-weight:400;font-size:.75rem;color:rgba(255,255,255,.55)}
+summary small{margin-left:auto;font-family:'Noto Sans TC',sans-serif;font-weight:400;font-size:.75rem;color:rgba(255,255,255,.55)}
 .tool{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 10px 6px 14px;margin-top:4px;border-radius:6px;text-align:left;border:1px solid transparent}
-.tool:hover{background:rgba(255,255,255,.09);border-color:rgba(201,168,76,.5)}
+.tool:hover{background:rgba(255,255,255,.09);border-color:rgba(184,154,90,.5)}
 .tool .n{flex:1;min-width:0;line-height:1.25}
 .tool .n div:first-child{font-size:.9rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tool .n div:last-child{font-size:.72rem;color:rgba(255,255,255,.5)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);opacity:0}
 .tool.on .dot{opacity:1}
-.tool.on{background:rgba(201,168,76,.13)}
+.tool.on{background:rgba(184,154,90,.13)}
 
 /* ---------- Main ---------- */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .top{height:56px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 12px;background:linear-gradient(90deg,var(--burgundy-deep),var(--denim-deep));border-bottom:2px solid var(--gold)}
 .ib{height:38px;min-width:38px;padding:0 12px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:.85rem}
 .ib:hover{border-color:var(--gold);background:rgba(255,255,255,.14)}
-.ib.act{border-color:var(--gold);background:rgba(201,168,76,.22);color:var(--gold-light)}
+.ib.act{border-color:var(--gold);background:rgba(184,154,90,.22);color:var(--gold-light)}
 .sp{flex:1}
 .grp{display:flex;gap:6px;align-items:center}
 .grp>span{font-size:.75rem;color:rgba(255,255,255,.5);margin-right:2px}
@@ -55,7 +55,7 @@ summary small{margin-left:auto;font-family:'DM Sans',sans-serif;font-weight:400;
 .canvas{flex:1;position:relative;overflow:hidden;background:
   radial-gradient(ellipse at 50% 0%,rgba(36,77,138,.35),transparent 70%),var(--denim-deep)}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.4);text-align:center;pointer-events:none}
-.empty b{font-family:'Playfair Display',serif;font-size:2rem;color:rgba(255,255,255,.55);font-weight:700}
+.empty b{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:2rem;color:rgba(255,255,255,.55);font-weight:700}
 
 .win{position:absolute;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:#101c33;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 40px rgba(0,0,0,.55);min-width:240px;min-height:160px}
 .win.focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 50px rgba(0,0,0,.65)}
@@ -63,8 +63,8 @@ summary small{margin-left:auto;font-family:'DM Sans',sans-serif;font-weight:400;
 .win.min{display:none}
 .bar{height:44px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 6px 0 12px;background:linear-gradient(90deg,var(--c),var(--denim-deep));border-bottom:2px solid var(--gold);cursor:grab;touch-action:none;user-select:none}
 .bar:active{cursor:grabbing}
-.bar .t{flex:1;min-width:0;font-family:'Playfair Display',serif;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .t small{font-family:'DM Sans',sans-serif;font-weight:400;font-size:.75rem;color:rgba(255,255,255,.6);margin-left:8px}
+.bar .t{flex:1;min-width:0;font-family:'Cormorant Garamond','Noto Serif TC',serif;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t small{font-family:'Noto Sans TC',sans-serif;font-weight:400;font-size:.75rem;color:rgba(255,255,255,.6);margin-left:8px}
 .wb{width:34px;height:34px;border-radius:5px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:15px}
 .wb:hover{background:rgba(255,255,255,.2)}
 .wb.x:hover{background:var(--burgundy-bright)}
@@ -91,10 +91,10 @@ summary small{margin-left:auto;font-family:'DM Sans',sans-serif;font-weight:400;
 .fz{margin-left:auto;display:flex;gap:6px}
 .fz button{height:30px;min-width:40px;border-radius:5px;background:rgba(0,0,0,.12);color:#2b2410;font-weight:700}
 .fz button:hover{background:rgba(0,0,0,.25)}
-.nt textarea{flex:1;width:100%;border:none;resize:none;padding:14px 18px;background:transparent;color:#2b2410;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','DM Sans',sans-serif;line-height:1.5;outline:none}
+.nt textarea{flex:1;width:100%;border:none;resize:none;padding:14px 18px;background:transparent;color:#2b2410;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;line-height:1.5;outline:none}
 .pop{position:absolute;top:62px;right:12px;z-index:20000;width:360px;max-height:70%;overflow:auto;display:none;padding:14px;border-radius:8px;background:#0f2444;border:1px solid var(--gold);box-shadow:0 14px 50px rgba(0,0,0,.7)}
 .pop.open{display:block}
-.pop h4{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:10px}
+.pop h4{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:1.05rem;margin-bottom:10px}
 .pop .row{display:flex;gap:6px}
 .pop input{flex:1;min-width:0;padding:9px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit}
 .pop .it{display:flex;align-items:center;gap:6px;padding:8px;margin-top:8px;border-radius:6px;background:rgba(255,255,255,.06)}
@@ -103,10 +103,10 @@ summary small{margin-left:auto;font-family:'DM Sans',sans-serif;font-weight:400;
 .pop .it .n small{color:rgba(255,255,255,.5);font-size:.72rem}
 .pop .hint{color:rgba(255,255,255,.5);font-size:.82rem;margin-top:10px}
 /* ---------- Taskbar ---------- */
-.dock{height:52px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 12px;overflow-x:auto;background:rgba(10,20,40,.95);border-top:1px solid rgba(201,168,76,.4)}
+.dock{height:52px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 12px;overflow-x:auto;background:rgba(10,20,40,.95);border-top:1px solid rgba(184,154,90,.4)}
 .chip{height:36px;padding:0 14px;border-radius:18px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:.85rem}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.chip.focus{border-color:var(--gold);background:rgba(201,168,76,.18)}
+.chip.focus{border-color:var(--gold);background:rgba(184,154,90,.18)}
 .chip.min{opacity:.55}
 .chip:hover{border-color:var(--gold)}
 .dock .hint{color:rgba(255,255,255,.35);font-size:.8rem}
