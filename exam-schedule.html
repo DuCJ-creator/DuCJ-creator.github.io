@@ -470,8 +470,28 @@ async function handleImageFile(file) {
     });
     await worker.setParameters({ tessedit_pageseg_mode: "4" });
     const { data: result } = await worker.recognize(img);
+    let parsed = parseSchedule(result);
+    /* 有科目沒認出來時，換一種前處理再辨識一次補上 */
+    const missing = parsed.days.some(d =>
+      d.items.some(e => /^第 \d+ 科$/.test(e.name)));
+    if (missing) {
+      ocrStatus("有科目沒認出來，換一種方式再辨識一次…");
+      try {
+        const img2 = await prepareImage(file, "gray");
+        await worker.setParameters({ tessedit_pageseg_mode: "6" });
+        const { data: result2 } = await worker.recognize(img2);
+        const parsed2 = parseSchedule(result2);
+        for (const day of parsed.days)
+          for (const e of day.items) {
+            if (!/^第 \d+ 科$/.test(e.name)) continue;
+            const hit = parsed2.days.find(d => d.date === day.date)
+              ?.items.find(x => x.start === e.start &&
+                                !/^第 \d+ 科$/.test(x.name));
+            if (hit) e.name = hit.name;
+          }
+      } catch {}
+    }
     await worker.terminate();
-    const parsed = parseSchedule(result);
     if (!parsed.days.length) {
       ocrStatus("⚠️ 沒有辨識出考程。辨識到的文字：" +
         (result.text.trim().slice(0, 160) || "（空白）"));
@@ -495,7 +515,7 @@ function loadScript(src) {
     document.head.appendChild(el);
   });
 }
-function prepareImage(file) {
+function prepareImage(file, variant) {
   return new Promise((ok, fail) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
@@ -506,6 +526,18 @@ function prepareImage(file) {
       const x1 = c1.getContext("2d", { willReadFrequently: true });
       x1.fillStyle = "#fff"; x1.fillRect(0, 0, c1.width, c1.height);
       x1.drawImage(img, 0, 0);
+      if (variant === "gray") {
+        /* 灰階版：不二值化、不去框線，放大 3 倍 */
+        const scale = Math.min(3, 3600 / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width * scale; canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.filter = "grayscale(1) contrast(1.2)";
+        ctx.drawImage(c1, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        ok(canvas);
+        return;
+      }
       const px = x1.getImageData(0, 0, c1.width, c1.height);
       const d = px.data, W = c1.width, H = c1.height;
       const black = new Uint8Array(W * H);
