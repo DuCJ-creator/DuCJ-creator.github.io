@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#141a33; --panel:#1d2447; --panel-2:#232b52; --line:#39406e;
-  --ink:#f2f0e9; --mute:#aab0d0; --accent:#7dd3fc; --gold:#e3c878; --danger:#f08a80;
+  --bg:#eef2f7; --panel:#ffffff; --panel-2:#e8eef6; --line:#cfd9e6;
+  --ink:#1d2a3d; --mute:#5d6f86; --accent:#0e7c86; --gold:#b96a00; --danger:#c0392b;
   --serif:"Cormorant Garamond","Noto Serif TC",serif;
   --sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
@@ -24,7 +24,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 h1{font:700 clamp(1.7rem,3.4vw,2.3rem)/1.2 var(--serif)}
 h1 .en{font:italic 500 .62em var(--serif);color:var(--accent);margin-left:8px}
 .sub{color:var(--mute);font-size:14px;margin-top:4px}
-.add-btn{flex:none;border:0;border-radius:999px;background:var(--accent);color:#0d2b3d;
+.add-btn{flex:none;border:0;border-radius:999px;background:var(--accent);color:#fff;
   font-weight:700;padding:12px 22px;font-size:15px;transition:transform .15s,filter .15s}
 .add-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 
@@ -41,7 +41,7 @@ h1 .en{font:italic 500 .62em var(--serif);color:var(--accent);margin-left:8px}
 .sec .clear:hover{color:var(--danger)}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{position:relative;text-align:left;width:100%;border:1px solid var(--line);border-top:5px solid var(--accent);
+.card{position:relative;text-align:left;width:100%;border:1px solid var(--line);border-top:6px solid var(--accent);box-shadow:0 10px 26px -18px rgba(29,42,61,.45);
   background:var(--panel);color:var(--ink);border-radius:16px;padding:20px 22px;
   transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px)}
@@ -55,9 +55,9 @@ h1 .en{font:italic 500 .62em var(--serif);color:var(--accent);margin-left:8px}
 .card .date{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
   display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .card.soon{border-top-color:var(--gold)} .card.soon .days b{color:var(--gold)}
-.card.soon .badge{background:#4a3d17;color:var(--gold)}
+.card.soon .badge{background:#fdf0d9;color:var(--gold)}
 .card.urgent{border-top-color:var(--danger)} .card.urgent .days b{color:var(--danger)}
-.card.urgent .badge{background:#4d2320;color:var(--danger)}
+.card.urgent .badge{background:#fdecea;color:var(--danger)}
 
 .empty{border:1px dashed var(--line);border-radius:16px;padding:34px 22px;text-align:center;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:6px}
@@ -71,7 +71,7 @@ h1 .en{font:italic 500 .62em var(--serif);color:var(--accent);margin-left:8px}
 .ended-row .when{flex:none;font-size:13px}
 .ended-row .ago{flex:none;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 
-.modal-bg{position:fixed;inset:0;background:rgba(8,10,24,.72);display:none;
+.modal-bg{position:fixed;inset:0;background:rgba(29,42,61,.5);display:none;
   align-items:center;justify-content:center;z-index:50;padding:18px}
 .modal-bg.open{display:flex}
 .modal{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);
@@ -84,8 +84,8 @@ h1 .en{font:italic 500 .62em var(--serif);color:var(--accent);margin-left:8px}
 .modal .row{display:flex;gap:10px;margin-top:22px}
 .modal .row button{flex:1;border-radius:10px;padding:13px;font-weight:700;border:1px solid var(--line);
   background:transparent;color:var(--ink)}
-.modal .row .primary{background:var(--accent);border-color:var(--accent);color:#0d2b3d}
-.modal .row .danger{color:var(--danger);border-color:#5c3532}
+.modal .row .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.modal .row .danger{color:var(--danger);border-color:#e5b6b1}
 .detail-days{text-align:center;margin:8px 0 4px}
 .detail-days b{font:700 4rem/1 var(--serif);color:var(--accent)}
 .detail-msg{text-align:center;color:var(--mute)}
@@ -93,7 +93,7 @@ h1 .en{font:italic 500 .62em var(--serif);color:var(--accent);margin-left:8px}
 .detail-note{margin-top:18px;background:var(--bg);border-radius:10px;padding:14px 16px;
   color:var(--mute);font-size:14px;white-space:pre-wrap;word-break:break-word}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--accent);
-  color:#0d2b3d;font-weight:700;border-radius:999px;padding:11px 22px;z-index:60;box-shadow:0 14px 34px -14px rgba(0,0,0,.7)}
+  color:#fff;font-weight:700;border-radius:999px;padding:11px 22px;z-index:60;box-shadow:0 14px 34px -14px rgba(29,42,61,.55)}
 
 @media (max-width:640px){
   .grid{grid-template-columns:1fr}
