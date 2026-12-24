@@ -483,7 +483,7 @@ async function handleImageFile(file) {
     buildEditor();
     const n = parsed.days.reduce((a, d) => a + d.items.length, 0);
     ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。` +
-      ` [debug words=${window.__ocrDebug.words} blocks=${window.__ocrDebug.blocks} keys=${window.__ocrDebug.keys}]`);
+      ` [debug anchors=${JSON.stringify(window.__ocrDebug.anchors)} lines=${JSON.stringify(window.__ocrDebug.lines)}]`);
     toast("截圖解析完成，請檢查考程");
   } catch (e) {
     ocrStatus("⚠️ 辨識失敗，請檢查網路後再試，或手動輸入。");
@@ -648,6 +648,7 @@ function parseSchedule(result) {
   }
   const uniq = anchors.filter((a, i) =>
     i === 0 || a.date !== anchors[i - 1].date);
+  window.__ocrDebug.anchors = anchors; window.__ocrDebug.lines = lines.map(l => l.text);
   if (uniq.length < 2) return byText;
   const bands = uniq.map((a, i) => ({
     date: a.date,
