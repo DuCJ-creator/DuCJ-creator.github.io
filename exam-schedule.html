@@ -613,7 +613,11 @@ function parseScheduleText(raw) {
 /* 用文字位置分天：表格裡日期格跨兩列，純文字順序會亂 */
 function parseSchedule(result) {
   const byText = parseScheduleText(result.text);
-  const words = (result.words || []).filter(w => w.text.trim());
+  let words = result.words || [];
+  if (!words.length && result.blocks)
+    words = result.blocks.flatMap(b => (b.paragraphs || [])
+      .flatMap(pa => (pa.lines || []).flatMap(l => l.words || [])));
+  words = words.filter(w => w.text && w.text.trim() && w.bbox);
   if (words.length < 5) return byText;
   /* 依 y 座標把字分行 */
   const lines = [];
