@@ -686,6 +686,12 @@ function parseSchedule(result) {
         }
       }
     }
+    /* 「數學」有時被拆成「因 … 學」 */
+    if (!subjects.some(x => x.name === "數學")) {
+      const yi = bandWords.findIndex(w => w.text.includes("因"));
+      if (yi >= 0 && bandWords.slice(yi, yi + 4).some(w => w.text.includes("學")))
+        subjects.push({ name: "數學", x: bandWords[yi].bbox.x0 });
+    }
     subjects.sort((a, b) => a.x - b.x);
     if (times.length && subjects.length)
       items = times.map((t, i) => ({ name: subjects[i]?.name || `第 ${i + 1} 科`, ...t }));
