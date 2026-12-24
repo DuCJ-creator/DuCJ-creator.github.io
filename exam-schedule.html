@@ -480,7 +480,8 @@ async function handleImageFile(file) {
              days: parsed.days };
     buildEditor();
     const n = parsed.days.reduce((a, d) => a + d.items.length, 0);
-    ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。`);
+    ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。` +
+      " 辨識文字：" + result.text.replace(/\s+/g, " ").slice(0, 300));
     toast("截圖解析完成，請檢查考程");
   } catch (e) {
     ocrStatus("⚠️ 辨識失敗，請檢查網路後再試，或手動輸入。");
