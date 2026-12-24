@@ -172,9 +172,12 @@ const todayStr = (offset = 0) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 const DEFAULTS = {
-  title: "", className: "",
+  title: "期中會試", className: "2028TCLIPa/b/c",
   days: [
-    { date: todayStr(), items: [
+    { date: "2026-12-23", items: [
+      { name: "英文", start: "08:10", end: "09:50" },
+      { name: "自然", start: "10:10", end: "12:00" } ] },
+    { date: "2026-12-24", items: [
       { name: "數學", start: "08:10", end: "09:50" },
       { name: "社會", start: "10:10", end: "12:00" },
       { name: "國語文綜合能力測驗", start: "13:00", end: "14:30" },
