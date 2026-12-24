@@ -45,11 +45,11 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
   color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 16px}
 .now-card.warn .state{color:var(--amber);background:var(--amber-soft)}
 .now-card.urgent .state{color:var(--red);background:var(--red-soft)}
-.subject{font:700 clamp(3.2rem,7.5vw,6rem)/1.15 var(--serif);margin:14px 0 2px;word-break:break-word}
+.subject{font:700 clamp(3rem,7vw,5.6rem)/1.15 var(--serif);margin:14px 0 2px;word-break:break-word}
 .range{color:var(--mute);font-size:clamp(1.05rem,2vw,1.35rem);font-variant-numeric:tabular-nums}
 .remain{margin-top:20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .remain .label{color:var(--mute);font-size:16px;font-weight:700;letter-spacing:.14em}
-.remain b{font-size:clamp(3.6rem,8.5vw,6.8rem);font-weight:900;line-height:1;
+.remain b{font-size:clamp(3.4rem,8vw,6.4rem);font-weight:900;line-height:1;
   font-variant-numeric:tabular-nums;color:var(--accent)}
 .now-card.warn .remain b{color:var(--amber)}
 .now-card.urgent .remain b{color:var(--red)}
@@ -62,12 +62,15 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
 .next b{color:var(--ink)}
 
 .list-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 0;overflow:hidden}
-.list-card h2{font-size:14px;letter-spacing:.2em;color:var(--mute);padding:14px 24px 8px}
-.row{display:flex;align-items:center;gap:16px;padding:15px 24px;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
+.day-head{display:flex;align-items:center;gap:10px;padding:16px 24px 8px;
+  font-weight:900;font-size:16px}
+.day-head .badge{font-size:12px;font-weight:900;letter-spacing:.1em;border-radius:999px;
+  padding:3px 12px;background:var(--accent);color:#fff}
+.day-head.past{color:var(--mute)}
+.row{display:flex;align-items:center;gap:16px;padding:13px 24px;border-top:1px solid var(--line)}
 .row .time{flex:none;font-variant-numeric:tabular-nums;color:var(--mute);
-  font-size:clamp(.95rem,1.6vw,1.15rem);min-width:9.5em}
-.row .name{flex:1;font:700 clamp(1.25rem,2.4vw,1.7rem) var(--serif)}
+  font-size:clamp(.95rem,1.6vw,1.1rem);min-width:9.5em}
+.row .name{flex:1;font:700 clamp(1.2rem,2.2vw,1.55rem) var(--serif)}
 .row .tag{flex:none;font-size:12px;font-weight:900;letter-spacing:.1em;border-radius:999px;padding:4px 12px}
 .row.current{background:var(--accent-soft)}
 .row.current .name{color:var(--accent)}
@@ -75,22 +78,30 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
 .row.done{opacity:.45}
 .row.done .name{text-decoration:line-through}
 .row.done .tag{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
-.row.upcoming .tag{color:var(--mute)}
 
 .editor{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
 .editor[hidden]{display:none}
 .editor h2{font-size:1.05rem;margin-bottom:6px}
 .editor .hint{color:var(--mute);font-size:13.5px;margin-bottom:16px}
-.editor .title-row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.editor .title-row{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
 .editor label{font-size:13px;color:var(--mute);font-weight:700}
 .editor input{border:1px solid var(--line);border-radius:10px;padding:11px 13px;
   font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 .editor input:focus{border-color:var(--accent);outline:none}
+.day-edit{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;background:#fbfcfe}
+.day-edit .day-top{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.day-edit .day-top b{font-size:1rem}
+.day-edit .day-top .spacer{flex:1}
+.day-edit .day-top button{border:1px solid var(--line);background:var(--panel);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:13px;color:var(--mute)}
+.day-edit .day-top button:hover{color:var(--red);border-color:var(--red)}
 .edit-row{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;margin-bottom:10px;align-items:center}
 .edit-row .del{border:1px solid var(--line);background:none;color:var(--mute);
   border-radius:10px;width:44px;height:46px;font-size:18px}
 .edit-row .del:hover{color:var(--red);border-color:var(--red)}
-.editor .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.add-subject{border:1px dashed var(--line);background:none;border-radius:999px;
+  padding:9px 18px;font-weight:700;color:var(--accent);font-size:14px}
+.editor .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .editor .actions button{border-radius:999px;padding:12px 22px;font-weight:700;border:1px solid var(--line);background:var(--panel)}
 .editor .actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
@@ -129,25 +140,22 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
       <p class="next" id="next"></p>
     </section>
 
-    <section class="list-card">
-      <h2>今日考程</h2>
-      <div id="list"></div>
-    </section>
+    <section class="list-card" id="list"></section>
   </main>
 
   <section class="editor" id="editor" hidden>
     <h2>編輯考程</h2>
-    <p class="hint">科目可從清單選，也可以自己打字。改完按「完成」就會顯示在大屏上，並自動記住。</p>
+    <p class="hint">兩天或三天的考試一次設定好：每一天選日期、填科目和時間。科目可從清單選，也可以自己打字。改完按「完成」就會顯示在大屏上，並自動記住。</p>
     <div class="title-row">
       <label for="edit-title">考試名稱</label>
       <input id="edit-title" placeholder="例如：期中會試" style="width:200px">
       <label for="edit-class">班級</label>
       <input id="edit-class" placeholder="例如：2028TCLIPa/b/c" style="width:240px">
     </div>
-    <div id="edit-rows"></div>
+    <div id="edit-days"></div>
     <datalist id="subjects"></datalist>
     <div class="actions">
-      <button onclick="addRow()">＋ 新增一科</button>
+      <button onclick="addDay()">＋ 新增一天</button>
       <button onclick="copyLink()">🔗 複製分享連結</button>
       <button class="primary" onclick="finishEdit()">完成</button>
     </div>
@@ -158,30 +166,43 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
 const SUBJECTS = ["國文","國綜","國寫","英文","英聽","數學","數學A","數學B","社會","自然",
   "地理","歷史","公民","物理","化學","生物","地科","作文","聽力","閱讀","自習","午休",
   "國語文綜合能力測驗","國語文寫作能力測驗"];
+const KEY = "examScheduleBoard";
+const todayStr = (offset = 0) => {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 const DEFAULTS = {
-  title: "",
-  items: [
-    { name: "數學", start: "08:10", end: "09:50" },
-    { name: "社會", start: "10:10", end: "12:00" },
-    { name: "國綜", start: "13:00", end: "14:30" },
-    { name: "國寫", start: "14:50", end: "16:20" }
+  title: "", className: "",
+  days: [
+    { date: todayStr(), items: [
+      { name: "數學", start: "08:10", end: "09:50" },
+      { name: "社會", start: "10:10", end: "12:00" },
+      { name: "國語文綜合能力測驗", start: "13:00", end: "14:30" },
+      { name: "國語文寫作能力測驗", start: "14:50", end: "16:20" } ] }
   ]
 };
-const KEY = "examScheduleBoard";
 let data = load();
 let bellOn = localStorage.getItem(KEY + ":bell") === "1";
 let chimed = new Set();
 
+function normalize(d) {
+  if (!d) return null;
+  if (Array.isArray(d.days)) return d;
+  if (Array.isArray(d.items))  /* 舊版單日格式 */
+    return { title: d.title || "", className: d.className || "",
+             days: [{ date: todayStr(), items: d.items }] };
+  return null;
+}
 function load() {
   if (location.hash.length > 1) {
     try {
-      const d = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
-      if (d && Array.isArray(d.items)) return d;
+      const d = normalize(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))));
+      if (d) return d;
     } catch {}
   }
   try {
-    const d = JSON.parse(localStorage.getItem(KEY));
-    if (d && Array.isArray(d.items) && d.items.length) return d;
+    const d = normalize(JSON.parse(localStorage.getItem(KEY)));
+    if (d && d.days.length) return d;
   } catch {}
   return structuredClone(DEFAULTS);
 }
@@ -189,17 +210,24 @@ function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
-const sorted = () => [...data.items].sort((a, b) => toMin(a.start) - toMin(b.start));
+const dayDate = (date, time) => new Date(`${date}T${time}:00`);
+const sortedDays = () => [...data.days].sort((a, b) => a.date.localeCompare(b.date));
+const sortedItems = day => [...day.items].sort((a, b) => toMin(a.start) - toMin(b.start));
+const allExams = () => sortedDays().flatMap(day =>
+  sortedItems(day).map(e => ({ ...e, date: day.date })));
+const dateLabel = date => new Date(`${date}T00:00:00`).toLocaleDateString("zh-TW",
+  { month: "long", day: "numeric", weekday: "long" });
 const fmtRemain = sec => {
   sec = Math.max(0, Math.ceil(sec));
-  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600),
+        m = Math.floor(sec % 3600 / 60), s = sec % 60;
   const mm = String(m).padStart(2, "0"), ss = String(s).padStart(2, "0");
+  if (d) return `${d} 天 ${h}:${mm}:${ss}`;
   return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 };
 
 function tick() {
   const now = new Date();
-  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
   document.getElementById("clock").textContent =
     now.toLocaleTimeString("zh-TW", { hour12: false });
   document.getElementById("today").textContent =
@@ -208,66 +236,76 @@ function tick() {
   document.getElementById("class-line").innerHTML =
     data.className ? `適用班級：<b>${esc(data.className)}</b>` : "";
 
-  const items = sorted();
-  const cur = items.find(e => nowSec >= toMin(e.start) * 60 && nowSec < toMin(e.end) * 60);
-  const next = items.find(e => nowSec < toMin(e.start) * 60);
+  const exams = allExams();
+  const cur = exams.find(e => now >= dayDate(e.date, e.start) && now < dayDate(e.date, e.end));
+  const next = exams.find(e => now < dayDate(e.date, e.start));
   const card = document.getElementById("now-card");
+  const remainEl = document.getElementById("remain");
   const set = (state, subject, range, label, remain, pct, nextHtml, cls) => {
     document.getElementById("state").textContent = state;
     document.getElementById("subject").textContent = subject;
     document.getElementById("range").textContent = range;
     document.getElementById("remain-label").textContent = label;
-    document.getElementById("remain").textContent = remain;
+    remainEl.textContent = remain;
+    remainEl.style.fontSize = remain.length > 9 ? "clamp(2.4rem,5.5vw,4.2rem)" : "";
     document.getElementById("bar").style.width = pct + "%";
     document.getElementById("next").innerHTML = nextHtml;
     card.className = "now-card" + (cls ? " " + cls : "");
   };
+  const whenLabel = e => e.date === todayStr() ? "" :
+    e.date === todayStr(1) ? "明天 " : dateLabel(e.date) + " ";
 
   if (cur) {
-    const total = (toMin(cur.end) - toMin(cur.start)) * 60;
-    const left = toMin(cur.end) * 60 - nowSec;
+    const total = (dayDate(cur.date, cur.end) - dayDate(cur.date, cur.start)) / 1000;
+    const left = (dayDate(cur.date, cur.end) - now) / 1000;
     const cls = left <= 300 ? "urgent" : left <= 600 ? "warn" : "";
     set(left <= 300 ? "最後 5 分鐘" : left <= 600 ? "最後 10 分鐘" : "考試中",
       cur.name, `${cur.start} – ${cur.end}`, "還剩", fmtRemain(left),
       Math.min(100, (total - left) / total * 100),
-      next ? `下一科 <b>${esc(next.name)}</b>　${next.start} 開始` : "這是今天最後一科",
+      next ? `下一科 <b>${esc(next.name)}</b>　${whenLabel(next)}${next.start} 開始`
+           : "這是最後一科",
       cls);
     maybeChime(cur, left);
   } else if (next) {
-    const first = items[0] === next;
-    const prevEnd = Math.max(0, ...items.filter(e => toMin(e.end) * 60 <= nowSec)
-      .map(e => toMin(e.end) * 60));
-    const total = toMin(next.start) * 60 - prevEnd;
-    const left = toMin(next.start) * 60 - nowSec;
-    set(first ? "即將開始" : "休息中", next.name, `${next.start} – ${next.end}`,
+    const prevEnds = exams.filter(e => dayDate(e.date, e.end) <= now)
+      .map(e => dayDate(e.date, e.end).getTime());
+    const prevEnd = prevEnds.length ? Math.max(...prevEnds) : null;
+    const left = (dayDate(next.date, next.start) - now) / 1000;
+    const total = prevEnd ? (dayDate(next.date, next.start) - prevEnd) / 1000 : 0;
+    const sameDayBreak = prevEnd && next.date === todayStr();
+    set(sameDayBreak ? "休息中" : "即將開始",
+      next.name, `${whenLabel(next)}${next.start} – ${next.end}`,
       "距離開始", fmtRemain(left),
-      total > 0 ? Math.min(100, (total - left) / total * 100) : 0,
-      first ? "請同學準備就座" : "請同學把握休息時間", "");
-  } else if (items.length) {
-    set("已結束", "今日考試結束", "", "", "辛苦了", 100, "請同學交卷後安靜離場", "");
-    document.getElementById("remain").style.fontSize = "clamp(2.6rem,6vw,4.4rem)";
+      total > 0 && left < total ? Math.min(100, (total - left) / total * 100) : 0,
+      sameDayBreak ? "請同學把握休息時間" : "請同學準時就座", "");
+  } else if (exams.length) {
+    set("已結束", "考試全部結束", "", "", "辛苦了", 100, "請同學交卷後安靜離場", "");
   } else {
     set("尚未設定", "請編輯考程", "", "", "--:--", 0, "按右上「編輯考程」新增科目", "");
   }
-  if (cur || next) document.getElementById("remain").style.fontSize = "";
 
-  document.getElementById("list").innerHTML = items.map(e => {
-    const done = nowSec >= toMin(e.end) * 60;
-    const current = cur === e;
-    return `<div class="row ${current ? "current" : done ? "done" : "upcoming"}">
-      <span class="time">${e.start} – ${e.end}</span>
-      <span class="name">${esc(e.name)}</span>
-      <span class="tag">${current ? "考試中" : done ? "已結束" : ""}</span>
-    </div>`;
+  document.getElementById("list").innerHTML = sortedDays().map(day => {
+    const isToday = day.date === todayStr();
+    const isPast = day.date < todayStr();
+    const rows = sortedItems(day).map(e => {
+      const done = now >= dayDate(day.date, e.end);
+      const current = cur && cur.date === day.date && cur.start === e.start && cur.name === e.name;
+      return `<div class="row ${current ? "current" : done ? "done" : ""}">
+        <span class="time">${e.start} – ${e.end}</span>
+        <span class="name">${esc(e.name)}</span>
+        <span class="tag">${current ? "考試中" : done ? "已結束" : ""}</span>
+      </div>`;
+    }).join("");
+    return `<div class="day-head ${isPast ? "past" : ""}">${dateLabel(day.date)}
+      ${isToday ? '<span class="badge">今天</span>' : ""}</div>${rows}`;
   }).join("") || `<div class="row"><span class="name" style="color:var(--mute)">尚無考程</span></div>`;
 }
 
 function maybeChime(cur, left) {
   if (!bellOn) return;
-  const marks = [[toMin(cur.end) * 60 - toMin(cur.start) * 60, "start"],
-                 [600, "ten"], [0, "end"]];
-  for (const [at, kind] of marks) {
-    const key = cur.name + cur.start + kind;
+  const total = (toMin(cur.end) - toMin(cur.start)) * 60;
+  for (const [at, kind] of [[total, "start"], [600, "ten"], [0, "end"]]) {
+    const key = cur.date + cur.name + cur.start + kind;
     if (Math.abs(left - at) <= 1 && !chimed.has(key)) { chimed.add(key); chime(); }
   }
 }
@@ -315,12 +353,36 @@ function buildEditor() {
     SUBJECTS.map(s => `<option value="${s}">`).join("");
   document.getElementById("edit-title").value = data.title || "";
   document.getElementById("edit-class").value = data.className || "";
-  document.getElementById("edit-rows").innerHTML = "";
-  sorted().forEach(e => addRow(e));
-  if (!data.items.length) addRow();
+  document.getElementById("edit-days").innerHTML = "";
+  sortedDays().forEach(day => addDay(day));
+  if (!data.days.length) addDay();
 }
-function addRow(e) {
-  const rows = document.getElementById("edit-rows");
+function addDay(day) {
+  const wrap = document.getElementById("edit-days");
+  let date = day?.date;
+  if (!date) {
+    const dates = [...wrap.querySelectorAll(".day-date")].map(i => i.value).filter(Boolean);
+    const base = dates.length ? dates.sort().at(-1) : todayStr(-1);
+    const d = new Date(`${base}T00:00:00`); d.setDate(d.getDate() + 1);
+    date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  const div = document.createElement("div");
+  div.className = "day-edit";
+  div.innerHTML = `
+    <div class="day-top">
+      <b>考試日期</b>
+      <input class="day-date" type="date" value="${date}">
+      <span class="spacer"></span>
+      <button onclick="this.closest('.day-edit').remove()">刪除這一天</button>
+    </div>
+    <div class="day-rows"></div>
+    <button class="add-subject" onclick="addRow(this.previousElementSibling)">＋ 新增一科</button>`;
+  wrap.appendChild(div);
+  const rows = div.querySelector(".day-rows");
+  (day?.items?.length ? [...day.items].sort((a, b) => toMin(a.start) - toMin(b.start)) : [null])
+    .forEach(e => addRow(rows, e));
+}
+function addRow(rows, e) {
   let start = e?.start, end = e?.end;
   if (!e) {
     const last = rows.lastElementChild;
@@ -339,13 +401,16 @@ function addRow(e) {
   rows.appendChild(div);
 }
 function collect() {
-  const items = [...document.querySelectorAll(".edit-row")].map(r => ({
-    name: r.querySelector(".name").value.trim(),
-    start: r.querySelector(".start").value,
-    end: r.querySelector(".end").value
-  })).filter(e => e.name && e.start && e.end && toMin(e.end) > toMin(e.start));
+  const days = [...document.querySelectorAll(".day-edit")].map(dayEl => ({
+    date: dayEl.querySelector(".day-date").value,
+    items: [...dayEl.querySelectorAll(".edit-row")].map(r => ({
+      name: r.querySelector(".name").value.trim(),
+      start: r.querySelector(".start").value,
+      end: r.querySelector(".end").value
+    })).filter(e => e.name && e.start && e.end && toMin(e.end) > toMin(e.start))
+  })).filter(d => d.date && d.items.length);
   return { title: document.getElementById("edit-title").value.trim(),
-           className: document.getElementById("edit-class").value.trim(), items };
+           className: document.getElementById("edit-class").value.trim(), days };
 }
 function finishEdit() {
   data = collect();
