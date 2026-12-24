@@ -480,8 +480,7 @@ async function handleImageFile(file) {
              days: parsed.days };
     buildEditor();
     const n = parsed.days.reduce((a, d) => a + d.items.length, 0);
-    ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。` +
-      ` [debug anchors=${JSON.stringify(window.__ocrDebug.anchors)} lines=${JSON.stringify(window.__ocrDebug.lines)}]`);
+    ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。`);
     toast("截圖解析完成，請檢查考程");
   } catch (e) {
     ocrStatus("⚠️ 辨識失敗，請檢查網路後再試，或手動輸入。");
@@ -643,10 +642,16 @@ function parseSchedule(result) {
     if (m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31)
       anchors.push({ cy: l.cy,
         date: `${m[1] || year}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` });
+    else {
+      /* 「12月24日」有時被拆成「月日」與「12 24」兩行 */
+      const bare = l.text.trim().match(/^(\d{1,2})\s+(\d{1,2})$/);
+      if (bare && +bare[1] >= 1 && +bare[1] <= 12 && +bare[2] >= 1 && +bare[2] <= 31)
+        anchors.push({ cy: l.cy,
+          date: `${year}-${bare[1].padStart(2, "0")}-${bare[2].padStart(2, "0")}` });
+    }
   }
   const uniq = anchors.filter((a, i) =>
     i === 0 || a.date !== anchors[i - 1].date);
-  window.__ocrDebug = { anchors, lines: lines.map(l => l.text) };
   if (uniq.length < 2) return byText;
   const bands = uniq.map((a, i) => ({
     date: a.date,
