@@ -231,7 +231,8 @@ const dayDate = (date, time) => new Date(`${date}T${time}:00`);
 const sortedDays = () => [...data.days].sort((a, b) => a.date.localeCompare(b.date));
 const sortedItems = day => [...day.items].sort((a, b) => toMin(a.start) - toMin(b.start));
 const allExams = () => sortedDays().flatMap(day =>
-  sortedItems(day).map(e => ({ ...e, date: day.date })));
+  sortedItems(day).filter(e => e.name.trim())
+    .map(e => ({ ...e, date: day.date })));
 const dateLabel = date => new Date(`${date}T00:00:00`).toLocaleDateString("zh-TW",
   { month: "long", day: "numeric", weekday: "long" });
 const fmtRemain = sec => {
@@ -304,7 +305,7 @@ function tick() {
   document.getElementById("list").innerHTML = sortedDays().map(day => {
     const isToday = day.date === todayStr();
     const isPast = day.date < todayStr();
-    const rows = sortedItems(day).map(e => {
+    const rows = sortedItems(day).filter(e => e.name.trim()).map(e => {
       const done = now >= dayDate(day.date, e.end);
       const current = cur && cur.date === day.date && cur.start === e.start && cur.name === e.name;
       return `<div class="row ${current ? "current" : done ? "done" : ""}">
@@ -473,7 +474,7 @@ async function handleImageFile(file) {
     let parsed = parseSchedule(result);
     /* 有科目沒認出來時，換一種前處理再辨識一次補上 */
     const missing = parsed.days.some(d =>
-      d.items.some(e => /^第 \d+ 科$/.test(e.name)));
+      d.items.some(e => !e.name));
     if (missing) {
       ocrStatus("有科目沒認出來，換一種方式再辨識一次…");
       try {
@@ -483,10 +484,10 @@ async function handleImageFile(file) {
         const parsed2 = parseSchedule(result2);
         for (const day of parsed.days)
           for (const e of day.items) {
-            if (!/^第 \d+ 科$/.test(e.name)) continue;
+            if (e.name) continue;
             const hit = parsed2.days.find(d => d.date === day.date)
               ?.items.find(x => x.start === e.start &&
-                                !/^第 \d+ 科$/.test(x.name));
+                                x.name);
             if (hit) e.name = hit.name;
           }
       } catch {}
@@ -622,7 +623,7 @@ function parseScheduleText(raw) {
         found.push({ name: full, index: i });
     }
     found.sort((a, b) => a.index - b.index);
-    return times.map((t, i) => ({ name: found[i]?.name || `第 ${i + 1} 科`, ...t }))
+    return times.map((t, i) => ({ name: found[i]?.name || "", ...t }))
       .filter(e => toMin(e.end) > toMin(e.start));
   };
 
@@ -755,7 +756,7 @@ function parseSchedule(result) {
           used.add(best);
           return { name: subjects[best].name, start: t.start, end: t.end };
         }
-        return { name: `第 ${i + 1} 科`, start: t.start, end: t.end };
+        return { name: "", start: t.start, end: t.end };
       });
     }
     return { date: band.date, items };
