@@ -469,7 +469,7 @@ async function handleImageFile(file) {
     await worker.setParameters({ tessedit_pageseg_mode: "4" });
     const { data: result } = await worker.recognize(img);
     await worker.terminate();
-    const parsed = parseScheduleText(result.text);
+    const parsed = parseSchedule(result);
     if (!parsed.days.length) {
       ocrStatus("⚠️ 沒有辨識出考程。辨識到的文字：" +
         (result.text.trim().slice(0, 160) || "（空白）"));
@@ -480,8 +480,7 @@ async function handleImageFile(file) {
              days: parsed.days };
     buildEditor();
     const n = parsed.days.reduce((a, d) => a + d.items.length, 0);
-    ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。` +
-      " 辨識文字：" + result.text.replace(/\s+/g, " ").slice(0, 300));
+    ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。`);
     toast("截圖解析完成，請檢查考程");
   } catch (e) {
     ocrStatus("⚠️ 辨識失敗，請檢查網路後再試，或手動輸入。");
@@ -543,7 +542,7 @@ function parseScheduleText(raw) {
   /* OCR 常在中文字間加空格，先拿掉 */
   text = text.replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, "");
   const ALIASES = { "補會": "社會", "社曾": "社會", "目然": "自然", "數学": "數學",
-    "英丈": "英文", "国文": "國文", "国綜": "國綜", "国寫": "國寫" };
+    "英丈": "英文", "因學": "數學", "国文": "國文", "国綜": "國綜", "国寫": "國寫" };
   for (const [wrong, right] of Object.entries(ALIASES))
     text = text.split(wrong).join(right);
   const year = new Date().getFullYear();
@@ -611,6 +610,80 @@ function parseScheduleText(raw) {
   }
   return { title, className, days };
 }
+/* 用文字位置分天：表格裡日期格跨兩列，純文字順序會亂 */
+function parseSchedule(result) {
+  const byText = parseScheduleText(result.text);
+  const words = (result.words || []).filter(w => w.text.trim());
+  if (words.length < 5) return byText;
+  /* 依 y 座標把字分行 */
+  const lines = [];
+  for (const w of [...words].sort((a, b) => a.bbox.y0 - b.bbox.y0)) {
+    const cy = (w.bbox.y0 + w.bbox.y1) / 2, h = w.bbox.y1 - w.bbox.y0;
+    let line = lines.find(l => Math.abs(l.cy - cy) < Math.max(14, h * .7));
+    if (!line) { line = { cy, words: [] }; lines.push(line); }
+    line.words.push(w);
+  }
+  lines.sort((a, b) => a.cy - b.cy);
+  for (const l of lines) {
+    l.words.sort((a, b) => a.bbox.x0 - b.bbox.x0);
+    l.text = l.words.map(w => w.text).join(" ");
+  }
+  const year = new Date().getFullYear();
+  const dateRe = /(?:(\d{4})\s*[\/\-年]\s*)?(\d{1,2})\s*[月H]\s*(\d{1,2})\s*[日H昌目晶A]?/;
+  const anchors = [];
+  for (const l of lines) {
+    const clean = l.text.replace(/\s+/g, "");
+    if (/適用|時間/.test(clean)) continue;
+    const m = clean.match(dateRe);
+    if (m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31)
+      anchors.push({ cy: l.cy,
+        date: `${m[1] || year}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` });
+  }
+  const uniq = anchors.filter((a, i) =>
+    i === 0 || a.date !== anchors[i - 1].date);
+  if (uniq.length < 2) return byText;
+  const bands = uniq.map((a, i) => ({
+    date: a.date,
+    from: i === 0 ? -Infinity : (uniq[i - 1].cy + a.cy) / 2,
+    to: i + 1 < uniq.length ? (a.cy + uniq[i + 1].cy) / 2 : Infinity
+  }));
+  const days = bands.map(band => {
+    const bandLines = lines.filter(l => l.cy >= band.from && l.cy < band.to);
+    const text = bandLines.map(l => l.text).join("\n");
+    let items = parseScheduleText(text).days[0]?.items || [];
+    /* 科目與時間都依 x 座標排序對應（表格欄位順序） */
+    const bandWords = bandLines.flatMap(l => l.words);
+    const times = [];
+    for (const l of bandLines)
+      for (const m of l.text.replace(/\s+/g, "").matchAll(/(\d{1,2}):(\d{2})~(\d{1,2}):(\d{2})/g))
+        times.push({ start: `${m[1].padStart(2, "0")}:${m[2]}`,
+                     end: `${m[3].padStart(2, "0")}:${m[4]}` });
+    const subjects = [];
+    const subjectNames = [...SUBJECTS].sort((a, b) => b.length - a.length);
+    for (const l of bandLines) {
+      const ws = l.words;
+      for (let i = 0; i < ws.length; i++) {
+        let acc = "";
+        for (let j = i; j < Math.min(i + 6, ws.length); j++) {
+          acc += ws[j].text.replace(/\s+/g, "");
+          const hit = subjectNames.find(n => acc === n) ||
+            (acc.startsWith("綜合能力測") ? "國語文綜合能力測驗" : null) ||
+            (acc.startsWith("寫作能力測") ? "國語文寫作能力測驗" : null) ||
+            (acc === "因學" ? "數學" : null) || (acc === "補會" ? "社會" : null);
+          if (hit) { subjects.push({ name: hit, x: ws[i].bbox.x0 }); i = j; break; }
+          if (acc.length > 12) break;
+        }
+      }
+    }
+    subjects.sort((a, b) => a.x - b.x);
+    if (times.length && subjects.length)
+      items = times.map((t, i) => ({ name: subjects[i]?.name || `第 ${i + 1} 科`, ...t }));
+    return { date: band.date, items };
+  }).filter(d => d.items.length);
+  if (!days.length) return byText;
+  return { title: byText.title, className: byText.className, days };
+}
+
 document.getElementById("ocr-file").addEventListener("change", e => {
   handleImageFile(e.target.files[0]); e.target.value = "";
 });
