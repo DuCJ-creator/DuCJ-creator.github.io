@@ -667,8 +667,8 @@ function parseSchedule(result) {
         for (let j = i; j < Math.min(i + 6, ws.length); j++) {
           acc += ws[j].text.replace(/\s+/g, "");
           const hit = subjectNames.find(n => acc === n) ||
-            (acc.startsWith("綜合能力測") ? "國語文綜合能力測驗" : null) ||
-            (acc.startsWith("寫作能力測") ? "國語文寫作能力測驗" : null) ||
+            (/綜合.*測/.test(acc) ? "國語文綜合能力測驗" : null) ||
+            (/寫作.*測/.test(acc) ? "國語文寫作能力測驗" : null) ||
             (acc === "因學" ? "數學" : null) || (acc === "補會" ? "社會" : null);
           if (hit) { subjects.push({ name: hit, x: ws[i].bbox.x0 }); i = j; break; }
           if (acc.length > 12) break;
