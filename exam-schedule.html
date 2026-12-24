@@ -104,6 +104,12 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
 .editor .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .editor .actions button{border-radius:999px;padding:12px 22px;font-weight:700;border:1px solid var(--line);background:var(--panel)}
 .editor .actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.upload{border:2px dashed var(--line);border-radius:16px;padding:20px;text-align:center;
+  margin-bottom:18px;background:#fbfcfe;cursor:pointer}
+.upload:hover,.upload.drag{border-color:var(--accent);background:var(--accent-soft)}
+.upload b{color:var(--accent);font-size:1.02rem}
+.upload p{color:var(--mute);font-size:13.5px;margin-top:4px}
+.upload .status{margin-top:10px;font-weight:700;color:var(--accent);font-size:14px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
   color:#fff;font-weight:700;border-radius:999px;padding:11px 22px;z-index:60}
 
@@ -146,6 +152,12 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
   <section class="editor" id="editor" hidden>
     <h2>編輯考程</h2>
     <p class="hint">兩天或三天的考試一次設定好：每一天選日期、填科目和時間。科目可從清單選，也可以自己打字。改完按「完成」就會顯示在大屏上，並自動記住。</p>
+    <div class="upload" id="upload" onclick="document.getElementById('ocr-file').click()">
+      <b>📷 上傳考程表截圖，自動生成</b>
+      <p>點這裡選圖片，或把截圖拖進來、直接貼上（Ctrl+V）。辨識在本機進行，圖片不會上傳到任何伺服器。</p>
+      <div class="status" id="ocr-status"></div>
+    </div>
+    <input type="file" id="ocr-file" accept="image/*" hidden>
     <div class="title-row">
       <label for="edit-title">考試名稱</label>
       <input id="edit-title" placeholder="例如：期中會試" style="width:200px">
@@ -436,6 +448,142 @@ function toast(text) {
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2600);
 }
+
+/* ---------- 截圖自動解析（OCR） ---------- */
+const ocrStatus = t => document.getElementById("ocr-status").textContent = t;
+async function handleImageFile(file) {
+  if (!file || !file.type.startsWith("image/")) return;
+  ocrStatus("正在載入辨識引擎…（第一次約需下載語言檔，之後就快了）");
+  try {
+    if (!window.Tesseract) await loadScript(
+      "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+    const img = await prepareImage(file);
+    const { data: result } = await Tesseract.recognize(img, "chi_tra+eng", {
+      logger: m => {
+        if (m.status === "recognizing text")
+          ocrStatus(`辨識中… ${Math.round(m.progress * 100)}%`);
+        else if (m.status.includes("loading") || m.status.includes("initializing"))
+          ocrStatus("正在準備辨識…");
+      }
+    });
+    const parsed = parseScheduleText(result.text);
+    if (!parsed.days.length) {
+      ocrStatus("⚠️ 沒有辨識出考程，請換一張清楚一點的截圖，或手動輸入。");
+      return;
+    }
+    data = { title: parsed.title || data.title,
+             className: parsed.className || data.className,
+             days: parsed.days };
+    buildEditor();
+    const n = parsed.days.reduce((a, d) => a + d.items.length, 0);
+    ocrStatus(`✅ 已自動生成 ${parsed.days.length} 天、共 ${n} 科，請檢查後按「完成」。`);
+    toast("截圖解析完成，請檢查考程");
+  } catch (e) {
+    ocrStatus("⚠️ 辨識失敗，請檢查網路後再試，或手動輸入。");
+  }
+}
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    const el = document.createElement("script");
+    el.src = src; el.onload = ok; el.onerror = fail;
+    document.head.appendChild(el);
+  });
+}
+function prepareImage(file) {
+  return new Promise((ok, fail) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(2.5, Math.max(1, 2200 / img.width));
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * scale; canvas.height = img.height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      ok(canvas);
+    };
+    img.onerror = fail;
+    img.src = url;
+  });
+}
+function parseScheduleText(raw) {
+  const text = raw.replace(/[~～〜﹣–—]/g, "~").replace(/：/g, ":")
+    .replace(/[Oo](?=\d)/g, "0").replace(/(?<=\d)[Oo]/g, "0");
+  const year = new Date().getFullYear();
+
+  let title = "";
+  for (const t of ["期中會試","期末會試","期中考","期末考","學測","分科測驗","模擬考","段考","會考"])
+    if (text.includes(t)) { title = t; break; }
+  const classMatch = text.match(/適用班級\s*:?\s*([A-Za-z0-9][A-Za-z0-9\/\- ]{2,30})/);
+  const className = classMatch ? classMatch[1].trim().replace(/\s+/g, "") : "";
+
+  /* 找出所有日期位置，依日期切段 */
+  const dateRe = /(?:(\d{4})\s*[\/\-年]\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日|(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})|(?<![\d:])(\d{1,2})\/(\d{1,2})(?![\d\/])/g;
+  const dates = [];
+  for (const m of text.matchAll(dateRe)) {
+    const y = m[1] || m[4] || year;
+    const mo = m[2] || m[5] || m[7], d = m[3] || m[6] || m[8];
+    if (+mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31)
+      dates.push({ index: m.index,
+        date: `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}` });
+  }
+  const uniqDates = dates.filter((d, i) =>
+    i === 0 || d.date !== dates[i - 1].date || d.index - dates[i - 1].index > 40);
+
+  const subjectNames = [...SUBJECTS].sort((a, b) => b.length - a.length);
+  const extract = segment => {
+    const times = [...segment.matchAll(/(\d{1,2}):(\d{2})\s*~\s*(\d{1,2}):(\d{2})/g)]
+      .map(m => ({ start: `${m[1].padStart(2, "0")}:${m[2]}`,
+                   end: `${m[3].padStart(2, "0")}:${m[4]}` }));
+    const found = [];
+    let rest = segment;
+    for (const name of subjectNames) {
+      let i;
+      while ((i = rest.indexOf(name)) >= 0) {
+        found.push({ name, index: i });
+        rest = rest.slice(0, i) + "＊".repeat(name.length) + rest.slice(i + name.length);
+      }
+    }
+    found.sort((a, b) => a.index - b.index);
+    return times.map((t, i) => ({ name: found[i]?.name || `第 ${i + 1} 科`, ...t }))
+      .filter(e => toMin(e.end) > toMin(e.start));
+  };
+
+  let days = [];
+  if (uniqDates.length) {
+    days = uniqDates.map((d, i) => ({
+      date: d.date,
+      items: extract(text.slice(d.index,
+        i + 1 < uniqDates.length ? uniqDates[i + 1].index : undefined))
+    })).filter(d => d.items.length);
+    /* 同一天出現兩次就合併 */
+    const merged = {};
+    for (const d of days) (merged[d.date] ??= []).push(...d.items);
+    days = Object.entries(merged).map(([date, items]) => ({ date, items }));
+  }
+  if (!days.length) {
+    const items = extract(text);
+    if (items.length) days = [{ date: todayStr(), items }];
+  }
+  return { title, className, days };
+}
+document.getElementById("ocr-file").addEventListener("change", e => {
+  handleImageFile(e.target.files[0]); e.target.value = "";
+});
+const uploadEl = document.getElementById("upload");
+["dragenter", "dragover"].forEach(ev => uploadEl.addEventListener(ev, e => {
+  e.preventDefault(); uploadEl.classList.add("drag");
+}));
+["dragleave", "drop"].forEach(ev => uploadEl.addEventListener(ev, e => {
+  e.preventDefault(); uploadEl.classList.remove("drag");
+}));
+uploadEl.addEventListener("drop", e => handleImageFile(e.dataTransfer.files[0]));
+document.addEventListener("paste", e => {
+  if (document.getElementById("editor").hidden) return;
+  const file = [...(e.clipboardData?.files || [])][0];
+  if (file) handleImageFile(file);
+});
 
 paintBell();
 tick();
