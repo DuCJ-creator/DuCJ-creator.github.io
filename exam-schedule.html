@@ -667,10 +667,18 @@ function parseSchedule(result) {
     /* 科目與時間都依 x 座標排序對應（表格欄位順序） */
     const bandWords = bandLines.flatMap(l => l.words);
     const times = [];
-    for (const l of bandLines)
-      for (const m of l.text.replace(/\s+/g, "").matchAll(/(\d{1,2}):(\d{2})~(\d{1,2}):(\d{2})/g))
+    for (const l of bandLines) {
+      const clean = l.text.replace(/\s+/g, "");
+      for (const m of clean.matchAll(/(\d{1,2}):(\d{2})~(\d{1,2}):(\d{2})/g)) {
+        /* 時間欄位的 x 中心：找含起始時間的字 */
+        const w = l.words.find(w => w.text.includes(`${m[1]}:${m[2]}`) ||
+                                    w.text.includes(`${m[1].padStart(2, "0")}:${m[2]}`));
         times.push({ start: `${m[1].padStart(2, "0")}:${m[2]}`,
-                     end: `${m[3].padStart(2, "0")}:${m[4]}` });
+                     end: `${m[3].padStart(2, "0")}:${m[4]}`,
+                     x: w ? (w.bbox.x0 + w.bbox.x1) / 2 : null });
+      }
+    }
+    times.sort((a, b) => (a.x ?? 0) - (b.x ?? 0));
     const subjects = [];
     const subjectNames = [...SUBJECTS].sort((a, b) => b.length - a.length);
     for (const l of bandLines) {
@@ -682,7 +690,10 @@ function parseSchedule(result) {
           const hit = subjectNames.find(n => acc === n) ||
             (/綜合.*測/.test(acc) ? "國語文綜合能力測驗" : null) ||
             (/寫作.*測/.test(acc) ? "國語文寫作能力測驗" : null) ||
-            (acc === "因學" ? "數學" : null) || (acc === "補會" ? "社會" : null);
+            (/^[數因敘]學$/.test(acc) ? "數學" : null) ||
+            (/^[自目]然$/.test(acc) ? "自然" : null) ||
+            (acc === "補會" || acc === "社曾" ? "社會" : null) ||
+            (acc === "英丈" ? "英文" : null);
           if (hit) { subjects.push({ name: hit, x: ws[i].bbox.x0 }); i = j; break; }
           if (acc.length > 12) break;
         }
@@ -695,8 +706,26 @@ function parseSchedule(result) {
         subjects.push({ name: "數學", x: bandWords[yi].bbox.x0 });
     }
     subjects.sort((a, b) => a.x - b.x);
-    if (times.length && subjects.length)
-      items = times.map((t, i) => ({ name: subjects[i]?.name || `第 ${i + 1} 科`, ...t }));
+    if (times.length && subjects.length) {
+      /* 依 x 欄位對應，認不出的科目留空位，不往前遞補錯位 */
+      const used = new Set();
+      items = times.map((t, i) => {
+        let best = -1, bestDist = Infinity;
+        subjects.forEach((sub, j) => {
+          if (used.has(j)) return;
+          const d = t.x == null ? Math.abs(j - i) * 1e6 : Math.abs(sub.x - t.x);
+          if (d < bestDist) { bestDist = d; best = j; }
+        });
+        const slotW = times.length > 1 && t.x != null
+          ? Math.min(...times.filter(o => o !== t && o.x != null)
+              .map(o => Math.abs(o.x - t.x))) : Infinity;
+        if (best >= 0 && (t.x == null || bestDist < slotW * .75)) {
+          used.add(best);
+          return { name: subjects[best].name, start: t.start, end: t.end };
+        }
+        return { name: `第 ${i + 1} 科`, start: t.start, end: t.end };
+      });
+    }
     return { date: band.date, items };
   }).filter(d => d.items.length);
   if (!days.length) return byText;
