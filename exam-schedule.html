@@ -470,8 +470,6 @@ async function handleImageFile(file) {
     const { data: result } = await worker.recognize(img);
     await worker.terminate();
     const parsed = parseSchedule(result);
-    window.__ocrDebug = { words: result.words?.length, blocks: result.blocks?.length,
-      keys: Object.keys(result) };
     if (!parsed.days.length) {
       ocrStatus("⚠️ 沒有辨識出考程。辨識到的文字：" +
         (result.text.trim().slice(0, 160) || "（空白）"));
@@ -648,7 +646,7 @@ function parseSchedule(result) {
   }
   const uniq = anchors.filter((a, i) =>
     i === 0 || a.date !== anchors[i - 1].date);
-  window.__ocrDebug.anchors = anchors; window.__ocrDebug.lines = lines.map(l => l.text);
+  window.__ocrDebug = { anchors, lines: lines.map(l => l.text) };
   if (uniq.length < 2) return byText;
   const bands = uniq.map((a, i) => ({
     date: a.date,
