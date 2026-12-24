@@ -471,7 +471,8 @@ async function handleImageFile(file) {
     await worker.terminate();
     const parsed = parseScheduleText(result.text);
     if (!parsed.days.length) {
-      ocrStatus("⚠️ 沒有辨識出考程，請換一張清楚一點的截圖，或手動輸入。");
+      ocrStatus("⚠️ 沒有辨識出考程。辨識到的文字：" +
+        (result.text.trim().slice(0, 160) || "（空白）"));
       return;
     }
     data = { title: parsed.title || data.title,
