@@ -212,7 +212,9 @@ function load() {
   if (location.hash.length > 1) {
     try {
       const d = normalize(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))));
-      if (d) return d;
+      if (d) { localStorage.setItem(KEY, JSON.stringify(d));
+               history.replaceState(null, "", location.pathname + location.search);
+               return d; }
     } catch {}
   }
   try {
