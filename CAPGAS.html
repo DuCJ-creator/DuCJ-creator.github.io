@@ -125,6 +125,50 @@ mark.user-highlight{border-radius:3px;color:inherit;padding:0 1px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}.viewer-note{display:none}}
 @media (max-width:520px){.wrap{padding:0 18px}.tool-btn{width:48px;padding:0;justify-content:center}.tool-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.pump{opacity:1;transform:none}}
+
+/* 簡冊風優化：英雄區縮小，米白留白＋藏青/深青藍/橙 */
+:root{--rust:#c25e10;--brick:#d96f16;--slate:#14586b;--plum:#1d2a4a;
+ --bg:#faf7f1;--card:#ffffff;--ink:#22304f;--mute:#6b7280;--line:#e0d9ca;--disp:#1d2a4a;--amber:#f0b269}
+body{background-image:none}
+.canopy{height:6px;background:linear-gradient(90deg,#14586b 0 55%,#e07b24 55% 100%);border:0;box-shadow:none}
+.hero{padding:26px 0 22px}
+.hero .wrap{gap:clamp(20px,4vw,44px)}
+.eyebrow{color:#c25e10;margin-bottom:8px}
+h1{font-size:clamp(1.9rem,3.4vw,2.7rem);color:#141414;line-height:1.2}
+.lead{margin-top:12px;font-size:1rem}
+.note{margin-top:8px;font-size:.9rem}
+.go{margin-top:16px;background:#14586b;padding:11px 22px}
+.go:hover{background:#0e4250}
+.route{border-radius:8px;padding:18px 20px 14px;border-top:6px solid #e07b24;box-shadow:0 14px 30px -24px rgba(29,42,74,.4)}
+.route .en{margin-bottom:10px}
+.route a{padding:6px 10px 6px 0}
+.pumps{padding:26px 0 16px}
+.sec-t{margin-bottom:18px}
+.sec-t h2{font-size:clamp(1.4rem,2.4vw,1.8rem);color:#141414}
+.grid{gap:20px}
+.pump{border-radius:8px;box-shadow:0 14px 30px -24px rgba(29,42,74,.4)}
+.display{padding:12px 20px 10px}
+.num{font-size:1.7rem}
+.pbody{padding:18px 20px 18px}
+.notes{padding:26px 0 14px}
+.notes .box{border-radius:8px;border-left:6px solid #14586b;padding:clamp(18px,3vw,28px)}
+.notes h2{font-size:1.35rem}
+footer{padding-top:22px}
+
+/* 英雄區再縮小 */
+.hero{padding:18px 0 14px}
+.eyebrow{margin-bottom:4px;font-size:11px}
+h1{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+h1 br{display:none}
+.lead{margin-top:8px;font-size:.95rem}
+.note{margin-top:4px;font-size:.85rem}
+.go{margin-top:12px;padding:9px 20px;font-size:14px}
+.route{padding:14px 18px 10px}
+.route h2{font-size:1rem}
+.route .en{margin-bottom:6px}
+.route a{padding:4px 8px 4px 0}
+.route a::before{flex-basis:26px;height:26px;font-size:12px}
+.pumps{padding-top:18px}
 </style>
 </head>
 <body>
