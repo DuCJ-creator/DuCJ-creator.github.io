@@ -164,119 +164,37 @@ summary small{font-size:1rem;color:rgba(255,255,255,.8)}
 .empty span{font-size:1.2rem;color:#6b7280}
 @media (max-width:1100px){:root{--side:340px}body{font-size:19px}}
 
-/* 官方簡冊簡約配色預覽：淺色大字 */
+
+/* 簡冊風 v2 */
 body{background:#faf7f1;color:#22304f}
-.side{background:linear-gradient(180deg,#ffffff,#f7f2e9);border-right:1px solid #e3ddd0}
-.brand{border-bottom:1px solid #e3ddd0}
-.brand b{color:#141414}
-.brand b i{color:#3d7a76}
-.brand span{color:#6b7280}
-.search{background:#fff;border:1px solid #ddd5c4;color:#22304f}
+.side{background:#fff;border-right:1px solid #e0d9ca}
+.brand{border-bottom:3px solid #e07b24}
+.brand b{color:#141414}.brand b i{color:#c25e10}.brand span{color:#6b7280}
+.search{background:#faf7f1;border:1px solid #ddd5c4;color:#22304f}
 .search::placeholder{color:#9aa1ad}
-summary{background:#f1ece1;color:#22304f}
-summary small{color:#6b7280}
-.tool{color:#22304f}
-.tool:hover{background:#eef5f4;border-color:#9fc6c2}
-.tool .n div:last-child{color:#6b7280}
-.tool.on{background:#e3efee}
-.top{background:#ffffff;border-bottom:1px solid #e3ddd0}
-.ib{background:#fff;border:1px solid #ddd5c4;color:#22304f}
-.ib:hover{border-color:#7fb3ae;background:#eef5f4}
-.ib.act{border-color:#3d7a76;background:#e3efee;color:#2f615d}
-.grp>span{color:#6b7280}
-.canvas{background:
- radial-gradient(ellipse 55% 40% at 92% -8%,rgba(217,164,152,.30),transparent 70%),
- radial-gradient(ellipse 50% 42% at -6% 108%,rgba(79,153,148,.25),transparent 70%),
- #faf7f1}
-.empty{color:#9aa1ad}
-.empty b{color:#5b6a85}
-.win{background:#fff;border:1px solid #e3ddd0;box-shadow:0 14px 40px -18px rgba(29,42,74,.35)}
-.win.focus{border-color:#7fb3ae;box-shadow:0 0 0 1px #7fb3ae,0 16px 44px -18px rgba(29,42,74,.4)}
-.bar{background:linear-gradient(90deg,var(--c),#ffffff 130%);border-bottom:1px solid #e3ddd0;color:#fff}
-.bar .t small{color:rgba(255,255,255,.85)}
-.wb{background:rgba(255,255,255,.25);color:#fff}
-.body{background:#fff}
-.body .ld{color:#9aa1ad}
-.dock{background:#ffffff;border-top:1px solid #e3ddd0}
-.chip{background:#f7f2e9;border:1px solid #ddd5c4;color:#22304f}
-.chip.focus{border-color:#3d7a76;background:#e3efee}
-.dock .hint{color:#9aa1ad}
-.pop{background:#fff;border:1px solid #ddd5c4;color:#22304f;box-shadow:0 18px 50px -20px rgba(29,42,74,.4)}
-.pop input{background:#fff;border:1px solid #ddd5c4;color:#22304f}
-.pop .it{background:#f7f2e9}
-.pop .hint,.pop .it small{color:#6b7280}
-
-/* 簡冊對撞色 */
-summary{border-left-width:6px}
-.ib.act{border-color:#14586b;background:#e2edf0;color:#14586b}
-.chip.focus{border-color:#14586b;background:#e2edf0}
-.tool.on{background:#e2edf0}
-.tool:hover{background:#f3ede2;border-color:#c9a86a}
-
-/* 對撞色加強：分類色塊 */
-summary{background:var(--c,#5b6a85);color:#fff;border-radius:8px}
+summary{background:var(--c,#5b6a85);color:#fff;border-radius:4px}
 summary small{color:rgba(255,255,255,.85)}
-details:nth-of-type(1) summary{--c:#b08d4f}
-.tool:hover{background:#f7e8d5;border-color:#d97c1e}
-.tool.on{background:#e2edf0;box-shadow:inset 4px 0 0 #14586b}
-.ib.act{background:#14586b;color:#fff;border-color:#14586b}
-.brand b i{color:#d97c1e}
-
-/* 強對撞色 */
-.side{background:#1d2a4a;border-right:none}
-.brand{border-bottom:3px solid #e8a33d}
-.brand b{color:#fff}.brand b i{color:#e8a33d}
-.brand span{color:rgba(255,255,255,.75)}
-.search{background:#fff;border:none}
-summary{color:#fff}
-.tool{color:#fff;border-radius:8px}
-.tool .n div:last-child{color:rgba(255,255,255,.7)}
-.tool:hover{background:#e08a24;border-color:#e08a24;color:#fff}
-.tool:hover .n div:last-child{color:rgba(255,255,255,.85)}
-.tool.on{background:#14586b;box-shadow:inset 5px 0 0 #e8a33d}
-.top{background:#14586b;border-bottom:4px solid #e8a33d}
-.grp>span{color:rgba(255,255,255,.8)}
-.ib{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff}
-.ib:hover{background:rgba(255,255,255,.25);border-color:#fff}
-.ib.act{background:#e08a24;border-color:#e08a24;color:#fff}
-.dock{background:#1d2a4a;border-top:3px solid #e8a33d}
-.dock .hint{color:rgba(255,255,255,.65)}
-.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff}
-.chip.focus{background:#e08a24;border-color:#e08a24}
-.empty b{color:#1d2a4a}
-
-/* 更強對撞 */
-.side{background:#101828}
-.brand{border-bottom:4px solid #f2b705}
-.brand b i{color:#f2b705}
-details:nth-of-type(1) summary{--c:#c2185b}
-summary{box-shadow:4px 4px 0 rgba(0,0,0,.45)}
-.tool:hover{background:#f2b705;color:#101828}
-.tool:hover .n div:last-child{color:rgba(16,24,40,.75)}
-.tool.on{background:#0077b6;box-shadow:inset 6px 0 0 #f2b705}
-.top{background:#283593;border-bottom:5px solid #f2760a}
-.ib.act{background:#f2760a;border-color:#f2760a}
-.dock{background:#101828;border-top:4px solid #f2b705}
-.chip.focus{background:#f2760a;border-color:#f2760a}
-.canvas{background:
- linear-gradient(120deg,rgba(0,119,182,.14) 0 22%,transparent 22.2%),
- linear-gradient(300deg,rgba(242,118,10,.16) 0 18%,transparent 18.2%),
- #fdfbf7}
-.empty b{color:#283593}
-
-/* 藍橙為主 */
-.side{background:linear-gradient(180deg,#005f8f,#0077b6)}
-details:nth-of-type(1) summary{--c:#f2760a}
-.top{background:#f2760a;border-bottom:6px solid #0077b6}
-.ib.act{background:#0077b6;border-color:#0077b6}
-.dock{background:#005f8f;border-top:5px solid #f2760a}
-.chip.focus{background:#f2760a;border-color:#f2760a}
-.canvas{background:
- linear-gradient(115deg,rgba(0,144,214,.35) 0 30%,transparent 30.2%),
- linear-gradient(295deg,rgba(255,133,0,.35) 0 26%,transparent 26.2%),
- #fdfbf7}
-.empty b{color:#0077b6}
-.tool.on{background:#f2760a;box-shadow:inset 6px 0 0 #f2b705}
+details:nth-of-type(1) summary{--c:#1d2a4a}
+.tool{color:#22304f;border-radius:4px}
+.tool .n div:last-child{color:#6b7280}
+.tool:hover{background:#f7e8d5;border-color:#e07b24}
+.tool.on{background:#e2edf0;box-shadow:inset 5px 0 0 #14586b}
+.top{background:#fff;border-bottom:3px solid #14586b}
+.grp>span{color:#6b7280}
+.ib{background:#fff;border:1px solid #ddd5c4;color:#22304f}
+.ib:hover{border-color:#14586b;background:#eef5f4}
+.ib.act{background:#14586b;border-color:#14586b;color:#fff}
+.canvas{background:#faf7f1}
+.empty{color:#9aa1ad}.empty b{color:#1d2a4a}.empty span{color:#6b7280}
+.win{background:#fff;border:1px solid #e0d9ca}
+.bar{border-bottom:1px solid #e0d9ca}
+.dock{background:#fff;border-top:1px solid #e0d9ca}
+.chip{background:#f7f2e9;border:1px solid #ddd5c4;color:#22304f}
+.chip.focus{background:#e07b24;border-color:#e07b24;color:#fff}
+.dock .hint{color:#9aa1ad}
+.pop{background:#fff;border:1px solid #ddd5c4;color:#22304f}
+.pop input{background:#fff;border:1px solid #ddd5c4;color:#22304f}
+.pop .it{background:#f7f2e9}.pop .hint,.pop .it small{color:#6b7280}
 </style>
 </head>
 <body>
@@ -314,15 +232,15 @@ details:nth-of-type(1) summary{--c:#f2760a}
 
 <script>
 const CATS=[
- {k:'time',en:'Time',cn:'時間類',c:'#0077b6',tools:[
+ {k:'time',en:'Time',cn:'時間類',c:'#14586b',tools:[
   ['Clock','時鐘','https://ducj-creator.github.io/clock.html'],
   ['Timer','計時器','https://ducj-creator.github.io/Shirley%20Timer'],
   ['Stopwatch','碼表','https://ducj-creator.github.io/Shirley%20Stop%20Watch.html'],
   ['Countdown','倒計時','https://ducj-creator.github.io/countdown.html'],
   ['Sea World','海底世界','https://ducj-creator.github.io/Handy-Tools/sea-world/']]},
- {k:'exam',en:'Exam',cn:'考試類',c:'#f2760a',tools:[
+ {k:'exam',en:'Exam',cn:'考試類',c:'#d96f16',tools:[
   ['Exam Schedule','考程表','https://ducj-creator.github.io/exam-schedule.html']]},
- {k:'class',en:'Class Management',cn:'班務管理類',c:'#0077b6',tools:[
+ {k:'class',en:'Class Management',cn:'班務管理類',c:'#14586b',tools:[
   ['Name Picker & Grouper','抽籤與分組','https://ducj-creator.github.io/namepicker.html'],
   ['Lucky Dice','幸運骰','https://ducj-creator.github.io/Shirley%20Dice2.html'],
   ['Coin Flip','擲硬幣','https://ducj-creator.github.io/coin.html'],
