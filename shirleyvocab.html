@@ -48,6 +48,23 @@ footer{margin-top:36px;display:flex;justify-content:flex-end;font-size:.8rem;col
 footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
 @media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.shell{width:calc(100% - 40px)}}
 @media(max-width:500px){.cards{grid-template-columns:1fr}}
+
+/* iframe viewer（原版模式） */
+body.viewer-open{overflow:hidden}
+.viewer{position:fixed;inset:0;z-index:1000;background:var(--paper);display:none;flex-direction:column}
+.viewer.active{display:flex}
+.viewer-bar{min-height:64px;padding:9px 16px;background:var(--ink);color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;box-shadow:0 4px 18px rgba(33,29,22,.18)}
+.viewer-actions{display:flex;gap:8px}
+.viewer-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:10px 14px;font:700 .78rem/1 'Noto Sans TC',sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.viewer-btn:hover{background:rgba(255,255,255,.18)}
+.viewer-heading{min-width:0}
+.viewer-heading strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.viewer-heading span{display:block;color:#cbb98a;font-size:.72rem;margin-top:3px}
+.viewer-stage{position:relative;flex:1;min-height:0}
+.viewer iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.viewer-loading{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:var(--paper);color:var(--muted);font-size:.85rem;letter-spacing:.04em}
+.viewer-loading.hidden{display:none}
+@media(max-width:560px){.viewer-bar{grid-template-columns:auto 1fr}.viewer-actions{grid-column:1/-1;justify-content:flex-end}.viewer-btn{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -60,15 +77,15 @@ footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
   <section class="item" id="levels" style="--c:var(--teal)">
    <button class="head" aria-expanded="false"><span class="dot"></span><h2>分級學習</h2><span class="sign"></span></button>
    <div class="panel"><div class="panel-inner"><div class="cards">
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/levelunits.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/levelunits.html">
      <h3>Level-Unit Vocabulary</h3><div class="zh">單元單字練習</div>
      <p>依程度和單元練字卡、辨識、拼字與聽寫。</p>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/Pronunciation/sentence-practice/bank.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/Pronunciation/sentence-practice/bank.html">
      <h3>Level-Unit Sentences</h3><div class="zh">單元例句練習</div>
      <p>把單字帶進完整句子練習。（不含 Junior 2000）</p>
     </a>
-    <a class="card" href="https://ivocabreader-illustration-2026.ducj.workers.dev/" target="_blank" rel="noopener">
+    <a class="card" href="https://ivocabreader-illustration-2026.ducj.workers.dev/">
      <h3>iVocab Reader 線上繪本</h3><div class="zh">分級故事閱讀</div>
      <p>英文故事＋中文翻譯＋英文朗讀，讀完可做閱讀理解與 Story Chart。</p>
     </a>
@@ -78,15 +95,15 @@ footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
   <section class="item" id="review" style="--c:var(--ochre)">
    <button class="head" aria-expanded="false"><span class="dot"></span><h2>循環複習</h2><span class="sign"></span></button>
    <div class="panel"><div class="panel-inner"><div class="cards">
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/5crush.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/5crush.html">
      <h3>Vocab Meteorite Beginner</h3><div class="zh">5-Units 單字複習</div>
      <p>五個單元題池，認知、拼寫、聽寫。</p>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/VR/" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/VR/">
      <h3>Vocabulary / Reading</h3><div class="zh">5-Units V/R 單字／閱讀</div>
      <p>單字題加閱讀題。（不含 Junior 2000）</p>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/10sprint.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/10sprint.html">
      <h3>Vocab Meteorite Master</h3><div class="zh">10-Units 單字複習</div>
      <p>十個單元題池挑戰。（不含 Junior 2000）</p>
     </a>
@@ -96,22 +113,23 @@ footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
   <section class="item" id="challenge" style="--c:var(--brick)">
    <button class="head" aria-expanded="false"><span class="dot"></span><h2>Vocab Challenge</h2><span class="sign"></span></button>
    <div class="panel"><div class="panel-inner"><div class="cards">
-    <a class="card" href="https://ducj-creator.github.io/etgame.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/etgame.html">
      <h3>Beat the ET</h3><div class="zh">擊敗外星對手</div>
     </a>
     <a class="card" href="https://vocab-escape.vercel.app/" target="_blank" rel="noopener">
      <h3>Intergalactic Escape</h3><div class="zh">星際逃脫</div>
+     <p>此工具無法內嵌，於新分頁開啟 ↗</p>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/ivchampion.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/ivchampion.html">
      <h3>iVocab Champion</h3><div class="zh">Mixed 混沌模式</div>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/CAP2000.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/CAP2000.html">
      <h3>Junior CAP</h3><div class="zh">會考 2000 單</div>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/tugwar.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/tugwar.html">
      <h3>L1-6 &amp; Junior CAP</h3><div class="zh">拔河</div>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/odyssey/" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/odyssey/">
      <h3>L1-6 &amp; Junior CAP</h3><div class="zh">環島挑戰</div>
     </a>
    </div></div></div>
@@ -120,11 +138,11 @@ footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
   <section class="item" id="self" style="--c:var(--navy)">
    <button class="head" aria-expanded="false"><span class="dot"></span><h2>自主練習</h2><span class="sign"></span></button>
    <div class="panel"><div class="panel-inner"><div class="cards">
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/entry.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/entry.html">
      <h3>My Word List</h3><div class="zh">Self-entry Words</div>
      <p>輸入自己的單字，建立個人字表練習。</p>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/Pronunciation/sentence-practice/entry.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/Pronunciation/sentence-practice/entry.html">
      <h3>AI Speaking Coach</h3><div class="zh">Self-entry Sentences</div>
      <p>輸入自己的句子，練朗讀與口語。</p>
     </a>
@@ -134,10 +152,10 @@ footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
   <section class="item" id="bilingual" style="--c:var(--sage)">
    <button class="head" aria-expanded="false"><span class="dot"></span><h2>學科雙語</h2><span class="sign"></span></button>
    <div class="panel"><div class="panel-inner"><div class="cards">
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/L2ss.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/L2ss.html">
      <h3>iVocab L2 Social Science</h3><div class="zh">社會科學</div>
     </a>
-    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/Junior2000ns.html" target="_blank" rel="noopener">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/Junior2000ns.html">
      <h3>Junior 2000 Natural Science</h3><div class="zh">自然科學</div>
     </a>
    </div></div></div>
@@ -146,6 +164,21 @@ footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
 
  <footer><span class="sig">Tr. Shirley Du 杜老師</span></footer>
 </div>
+
+<section id="toolViewer" class="viewer" aria-hidden="true" aria-label="內嵌學習工具">
+ <header class="viewer-bar">
+  <button class="viewer-btn" id="viewerBack" type="button">← 返回入口</button>
+  <div class="viewer-heading"><strong id="viewerTitle">學習工具</strong><span id="viewerSubtitle">Teacher Shirley's Vocab</span></div>
+  <div class="viewer-actions">
+   <a class="viewer-btn" id="viewerNewTab" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+   <button class="viewer-btn" id="viewerReload" type="button">重新載入</button>
+  </div>
+ </header>
+ <div class="viewer-stage">
+  <div id="viewerLoading" class="viewer-loading">正在載入學習內容…</div>
+  <iframe id="toolFrame" title="Teacher Shirley's Vocab 學習內容" allow="autoplay; microphone; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ </div>
+</section>
 <script>
 (function(){
  var items=[].slice.call(document.querySelectorAll('.item'));
@@ -165,6 +198,43 @@ footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
  if(q==='none'){setOpen(null);}
  else if(q){setOpen(document.getElementById(q)||items[0]);}
  else{setOpen(items[0]);}
+
+ /* iframe viewer：點卡片頁內打開，返回保留風琴展開狀態 */
+ var viewer=document.getElementById('toolViewer'),frame=document.getElementById('toolFrame'),
+     loading=document.getElementById('viewerLoading'),activeTool='',lastCard=null,savedScroll=0;
+ function openTool(card){
+  activeTool=card.href;lastCard=card;savedScroll=window.scrollY;
+  document.getElementById('viewerTitle').textContent=card.querySelector('h3').textContent;
+  document.getElementById('viewerSubtitle').textContent=card.querySelector('.zh').textContent;
+  document.getElementById('viewerNewTab').href=activeTool;
+  viewer.classList.add('active');viewer.setAttribute('aria-hidden','false');
+  document.body.classList.add('viewer-open');
+  loading.classList.remove('hidden');frame.src=activeTool;
+  document.getElementById('viewerBack').focus();
+ }
+ function closeTool(){
+  viewer.classList.remove('active');viewer.setAttribute('aria-hidden','true');
+  document.body.classList.remove('viewer-open');
+  frame.src='about:blank';activeTool='';
+  window.scrollTo(0,savedScroll);
+  if(lastCard)lastCard.focus();
+ }
+ document.querySelectorAll('.card').forEach(function(card){
+  if(new URL(card.href).hostname==='vocab-escape.vercel.app')return; /* 擋嵌入，維持新分頁 */
+  card.addEventListener('click',function(e){
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+   e.preventDefault();openTool(card);
+  });
+ });
+ document.getElementById('viewerBack').addEventListener('click',closeTool);
+ document.getElementById('viewerReload').addEventListener('click',function(){
+  if(!activeTool)return;loading.classList.remove('hidden');
+  frame.src='about:blank';requestAnimationFrame(function(){frame.src=activeTool;});
+ });
+ frame.addEventListener('load',function(){if(frame.src!=='about:blank')loading.classList.add('hidden');});
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&viewer.classList.contains('active'))closeTool();
+ });
 })();
 </script>
 </body>
