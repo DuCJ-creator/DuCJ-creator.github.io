@@ -8,227 +8,164 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
- --paper:#f7f2e7;--card:#fffdf7;--ink:#1c1a16;--muted:#6d6557;--line:#e2d8c4;--gold:#b08d4f;
+ --paper:#f8f4ec;--card:#fffdf8;--ink:#211d16;--muted:#7a7161;--line:#e2d8c4;--gold:#b08d4f;
  --teal:#175d6b;--ochre:#c26a1b;--brick:#a03a2a;--navy:#23395d;--sage:#5c7052;
 }
 body{background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;min-height:100vh}
-.shell{width:min(1500px,calc(100% - 64px));margin:auto;padding:14px 0 10px}
-/* header */
-.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:9px}
-.brand{font-family:'Noto Serif TC',serif;font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+.shell{width:min(940px,calc(100% - 96px));margin:auto;padding:44px 0 30px}
+.brand{font-family:'Noto Serif TC',serif;font-weight:900;font-size:1rem}
 .brand span{color:var(--gold)}
-.top nav{display:flex;gap:26px;font-size:.82rem;color:var(--muted)}
-.top nav a{color:var(--muted);text-decoration:none}
-.top nav a:hover{color:var(--ink)}
-/* title */
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:10px 0 0}
-.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ochre);font-weight:700;margin-bottom:6px}
-h1{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-weight:600;font-size:1.95rem;line-height:1.05}
+h1{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-weight:600;font-size:2.05rem;margin-top:30px}
 h1 em{font-style:italic;color:var(--teal)}
-.hero p{color:var(--muted);font-size:.92rem;line-height:1.7;text-align:right;max-width:420px;padding-bottom:6px}
-.rule{height:2px;background:linear-gradient(90deg,var(--gold),transparent 55%);margin:8px 0 12px}
-/* columns */
-.cols{display:grid;grid-template-columns:1.12fr 1.12fr 1.12fr 1fr;gap:26px;align-items:start}
-.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
-.sec-head .no{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600}
-.sec-head h2{font-family:'Noto Serif TC',serif;font-size:1.18rem;font-weight:900;letter-spacing:.04em}
-.sec-head .en{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.sec-head .count{margin-left:auto;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 9px;background:var(--card)}
-.sec-sub{font-size:.8rem;color:var(--muted);line-height:1.55;margin:-6px 0 12px}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;
- padding:8px 14px 7px;margin-bottom:8px;text-decoration:none;color:var(--ink);
- transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(60,45,20,.12)}
-.tag{font-size:.64rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c)}
-.card h3{font-family:'Noto Serif TC',serif;font-size:1.02rem;font-weight:700;margin:3px 0 1px;line-height:1.3}
-.card .zh{font-size:.84rem;font-weight:700;color:#3d382e}
-.card p{font-size:.77rem;color:var(--muted);line-height:1.42;margin-top:3px}
-.card .go{display:inline-block;margin-top:4px;font-size:.77rem;font-weight:700;color:var(--c)}
-.card .go::after{content:" ↗"}
-/* featured new reader card */
-.card.feature{background:linear-gradient(180deg,#fdf6e9,var(--card));border-color:#e4cf9f}
-.card.feature h3{font-size:1.12rem}
-.badge{display:inline-block;background:var(--ochre);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.14em;
- border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px}
-/* compact challenge cards */
-.compact .card{padding:6px 13px 5px;margin-bottom:6px}
-.compact .card h3{font-size:.94rem;display:inline}
-.compact .card .zh{display:inline;margin-left:8px;font-size:.8rem}
-.compact .card p{margin-top:2px}
-.compact .card .go{margin-top:5px}
-.stack-gap{height:10px}
-footer{margin-top:2px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;
- font-size:.76rem;color:var(--muted)}
-footer .sig{white-space:nowrap;font-family:'Noto Serif TC',serif;color:#3d382e}
-@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}.hero{flex-direction:column;align-items:flex-start}.hero p{text-align:left}}
-@media(max-width:640px){.cols{grid-template-columns:1fr}.top nav{display:none}h1{font-size:2rem}}
+.hint{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+.acc{margin-top:44px;border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.head{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;
+ padding:24px 8px;text-align:left;color:var(--ink);font:inherit}
+.head .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.head h2{font-family:'Noto Serif TC',serif;font-size:1.3rem;font-weight:900;letter-spacing:.08em;flex:1}
+.head .sign{position:relative;width:16px;height:16px;flex:none;color:var(--muted)}
+.head .sign::before,.head .sign::after{content:"";position:absolute;background:currentColor;left:0;top:7px;width:16px;height:2px;transition:transform .25s}
+.head .sign::after{transform:rotate(90deg)}
+.item.open .head .sign::after{transform:rotate(0)}
+.head:hover h2{color:var(--c)}
+.head:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.item.open .panel{grid-template-rows:1fr}
+.panel-inner{overflow:hidden;min-height:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:2px 8px 30px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:16px 18px 15px;text-decoration:none;color:var(--ink);
+ transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#cfc0a0;box-shadow:0 8px 22px rgba(60,45,20,.08)}
+.card h3{font-family:'Noto Serif TC',serif;font-size:1rem;font-weight:700;line-height:1.35}
+.card .zh{font-size:.84rem;color:var(--muted);margin-top:2px}
+.card p{font-size:.8rem;color:var(--muted);line-height:1.55;margin-top:7px}
+
+footer{margin-top:36px;display:flex;justify-content:flex-end;font-size:.8rem;color:var(--muted)}
+footer .sig{font-family:'Noto Serif TC',serif;color:#3d382e}
+@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}.shell{width:calc(100% - 40px)}}
+@media(max-width:500px){.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="shell">
- <div class="top">
-  <div class="brand">Teacher Shirley's <span>Vocab</span></div>
-  <nav>
-   <a href="#learn">分級學習</a><a href="#review">循環複習</a><a href="#challenge">挑戰遊戲</a>
-   <a href="#practice">自主練習</a><a href="#bilingual">學科雙語</a>
-  </nav>
- </div>
+ <div class="brand">Teacher Shirley's <span>Vocab</span></div>
+ <h1>Learn with purpose. Grow with <em>confidence.</em></h1>
+ <p class="hint">點選分類，展開練習入口。</p>
 
- <div class="hero">
-  <div>
-   <div class="eyebrow">A complete vocabulary journey</div>
-   <h1>Learn with purpose. Grow with <em>confidence.</em></h1>
-  </div>
-  <p>從單字、例句到閱讀理解，透過複習與遊戲鞏固記憶。</p>
- </div>
- <div class="rule"></div>
-
- <div class="cols">
-  <!-- 分級學習 -->
-  <section id="learn" style="--c:var(--teal)">
-   <div class="sec-head"><span class="no" style="color:var(--teal)">01</span><h2>分級學習</h2><span class="en">Learn</span><span class="count">03</span></div>
-
-   <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/levelunits.html" target="_blank" rel="noopener">
-    <span class="tag">Word · Level-Unit</span>
-    <h3>Level-Unit Vocabulary</h3><span class="zh">單元單字練習</span>
-    <p>依程度和單元挑選字庫，進行字卡、辨識、拼字與聽寫等核心單字練習。</p>
-    <span class="go">開啟單字練習</span>
-   </a>
-
-   <a class="card" href="https://ducj-creator.github.io/Pronunciation/sentence-practice/bank.html" target="_blank" rel="noopener">
-    <span class="tag">Sentences · Level-Unit</span>
-    <h3>Level-Unit Sentences</h3><span class="zh">單元例句練習</span>
-    <p>把單字帶進完整句子，透過例句、朗讀與口語活動理解實際語境。（注：不含 Junior 2000）</p>
-    <span class="go">開啟例句練習</span>
-   </a>
-
-   <a class="card feature" href="https://ivocabreader-illustration-2026.ducj.workers.dev/" target="_blank" rel="noopener">
-    <span class="tag">Read · Picture Books</span><span class="badge">NEW</span>
-    <h3>iVocab Reader 線上繪本</h3><span class="zh">分級故事閱讀</span>
-    <p>英文故事＋中文翻譯＋英文朗讀，在分級短文中再次遇見目標單字；讀完可做閱讀理解測驗與 Story Chart。</p>
-    <span class="go">開啟線上繪本</span>
-   </a>
+ <div class="acc" id="acc">
+  <section class="item" id="levels" style="--c:var(--teal)">
+   <button class="head" aria-expanded="false"><span class="dot"></span><h2>分級學習</h2><span class="sign"></span></button>
+   <div class="panel"><div class="panel-inner"><div class="cards">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/levelunits.html" target="_blank" rel="noopener">
+     <h3>Level-Unit Vocabulary</h3><div class="zh">單元單字練習</div>
+     <p>依程度和單元練字卡、辨識、拼字與聽寫。</p>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/Pronunciation/sentence-practice/bank.html" target="_blank" rel="noopener">
+     <h3>Level-Unit Sentences</h3><div class="zh">單元例句練習</div>
+     <p>把單字帶進完整句子練習。（不含 Junior 2000）</p>
+    </a>
+    <a class="card" href="https://ivocabreader-illustration-2026.ducj.workers.dev/" target="_blank" rel="noopener">
+     <h3>iVocab Reader 線上繪本</h3><div class="zh">分級故事閱讀</div>
+     <p>英文故事＋中文翻譯＋英文朗讀，讀完可做閱讀理解與 Story Chart。</p>
+    </a>
+   </div></div></div>
   </section>
 
-  <!-- 循環複習 -->
-  <section id="review" style="--c:var(--ochre)">
-   <div class="sec-head"><span class="no" style="color:var(--ochre)">02</span><h2>循環複習</h2><span class="en">Review</span><span class="count">03</span></div>
-
-   <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/5crush.html" target="_blank" rel="noopener">
-    <span class="tag">5 Units</span>
-    <h3>Vocab Meteorite Beginner</h3><span class="zh">5-Units 單字複習</span>
-    <p>以固定五個單元的題池進行「擊碎隕石」之遊戲式複習：認知、拼寫、聽寫。</p>
-    <span class="go">開始複習</span>
-   </a>
-
-   <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/VR/" target="_blank" rel="noopener">
-    <span class="tag">5 Units · V/R</span>
-    <h3>Vocabulary / Reading</h3><span class="zh">5-Units V/R 單字／閱讀</span>
-    <p>結合單字題與閱讀題，檢查跨五個單元的整合理解與應用能力。（注：不含 Junior 2000）</p>
-    <span class="go">開啟 V/R 複習</span>
-   </a>
-
-   <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/10sprint.html" target="_blank" rel="noopener">
-    <span class="tag">10 Units</span>
-    <h3>Vocab Meteorite Master</h3><span class="zh">10-Units 單字複習</span>
-    <p>十個單元的題池挑戰「擊碎隕石」：認知、拼寫、聽寫。（注：不含 Junior 2000）</p>
-    <span class="go">開始挑戰</span>
-   </a>
+  <section class="item" id="review" style="--c:var(--ochre)">
+   <button class="head" aria-expanded="false"><span class="dot"></span><h2>循環複習</h2><span class="sign"></span></button>
+   <div class="panel"><div class="panel-inner"><div class="cards">
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/5crush.html" target="_blank" rel="noopener">
+     <h3>Vocab Meteorite Beginner</h3><div class="zh">5-Units 單字複習</div>
+     <p>五個單元題池，認知、拼寫、聽寫。</p>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/VR/" target="_blank" rel="noopener">
+     <h3>Vocabulary / Reading</h3><div class="zh">5-Units V/R 單字／閱讀</div>
+     <p>單字題加閱讀題。（不含 Junior 2000）</p>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/10sprint.html" target="_blank" rel="noopener">
+     <h3>Vocab Meteorite Master</h3><div class="zh">10-Units 單字複習</div>
+     <p>十個單元題池挑戰。（不含 Junior 2000）</p>
+    </a>
+   </div></div></div>
   </section>
 
-  <!-- 挑戰遊戲 -->
-  <section id="challenge" class="compact" style="--c:var(--brick)">
-   <div class="sec-head"><span class="no" style="color:var(--brick)">03</span><h2>Vocab Challenge</h2><span class="en">Game Zone</span><span class="count">06</span></div>
-
-   <a class="card" href="https://ducj-creator.github.io/etgame.html" target="_blank" rel="noopener">
-    <span class="tag">Speed Challenge</span><br>
-    <h3>Beat the ET</h3><span class="zh">擊敗外星對手</span>
-    <p>快速作答，與外星對手競賽挑戰高分。</p>
-    <span class="go">進入 Beat the ET</span>
-   </a>
-
-   <a class="card" href="https://vocab-escape.vercel.app/" target="_blank" rel="noopener">
-    <span class="tag">Escape Room</span><br>
-    <h3>Intergalactic Escape</h3><span class="zh">星際逃脫</span>
-    <p>在星際解開關卡，完成飛船逃脫任務。</p>
-    <span class="go">進入 Escape Room</span>
-   </a>
-
-   <a class="card" href="https://ducj-creator.github.io/ivchampion.html" target="_blank" rel="noopener">
-    <span class="tag">Mixed Mode</span><br>
-    <h3>iVocab Champion</h3><span class="zh">Mixed 混沌模式</span>
-    <p>混合全部 6 level。</p>
-    <span class="go">進入混沌模式</span>
-   </a>
-
-   <a class="card" href="https://ducj-creator.github.io/CAP2000.html" target="_blank" rel="noopener">
-    <span class="tag">CAP · Junior 2000</span><br>
-    <h3>Junior CAP</h3><span class="zh">會考 2000 單</span>
-    <p>Junior 2000 會考核心單字分級挑戰。</p>
-    <span class="go">進入 Junior CAP 挑戰</span>
-   </a>
-
-   <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/tugwar.html" target="_blank" rel="noopener">
-    <span class="tag">Vocab Tug</span><br>
-    <h3>L1-6 &amp; Junior CAP</h3><span class="zh">L1-6 &amp; 會考 2000 單</span>
-    <p>看誰更厲害，來拔河吧！</p>
-    <span class="go">進入拔河模式</span>
-   </a>
-
-   <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/odyssey/" target="_blank" rel="noopener">
-    <span class="tag">Vocab Odyssey</span><br>
-    <h3>L1-6 &amp; Junior CAP</h3><span class="zh">L1-6 &amp; 會考 2000 單</span>
-    <p>來環島挑戰吧。</p>
-    <span class="go">開始環島冒險</span>
-   </a>
+  <section class="item" id="challenge" style="--c:var(--brick)">
+   <button class="head" aria-expanded="false"><span class="dot"></span><h2>Vocab Challenge</h2><span class="sign"></span></button>
+   <div class="panel"><div class="panel-inner"><div class="cards">
+    <a class="card" href="https://ducj-creator.github.io/etgame.html" target="_blank" rel="noopener">
+     <h3>Beat the ET</h3><div class="zh">擊敗外星對手</div>
+    </a>
+    <a class="card" href="https://vocab-escape.vercel.app/" target="_blank" rel="noopener">
+     <h3>Intergalactic Escape</h3><div class="zh">星際逃脫</div>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/ivchampion.html" target="_blank" rel="noopener">
+     <h3>iVocab Champion</h3><div class="zh">Mixed 混沌模式</div>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/CAP2000.html" target="_blank" rel="noopener">
+     <h3>Junior CAP</h3><div class="zh">會考 2000 單</div>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/tugwar.html" target="_blank" rel="noopener">
+     <h3>L1-6 &amp; Junior CAP</h3><div class="zh">拔河</div>
+    </a>
+    <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/odyssey/" target="_blank" rel="noopener">
+     <h3>L1-6 &amp; Junior CAP</h3><div class="zh">環島挑戰</div>
+    </a>
+   </div></div></div>
   </section>
 
-  <!-- 自主練習 + 學科雙語 -->
-  <div>
-   <section id="practice" style="--c:var(--navy)">
-    <div class="sec-head"><span class="no" style="color:var(--navy)">04</span><h2>自主練習</h2><span class="en">Create</span><span class="count">02</span></div>
-
+  <section class="item" id="self" style="--c:var(--navy)">
+   <button class="head" aria-expanded="false"><span class="dot"></span><h2>自主練習</h2><span class="sign"></span></button>
+   <div class="panel"><div class="panel-inner"><div class="cards">
     <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/entry.html" target="_blank" rel="noopener">
-     <span class="tag">Self Entry · Words</span>
-     <h3>My Word List</h3><span class="zh">Self-entry Words</span>
-     <p>自行輸入想練習的英文單字與中文意思，建立個人化字表並立即練習。</p>
-     <span class="go">建立自己的單字表</span>
+     <h3>My Word List</h3><div class="zh">Self-entry Words</div>
+     <p>輸入自己的單字，建立個人字表練習。</p>
     </a>
-
     <a class="card" href="https://ducj-creator.github.io/Pronunciation/sentence-practice/entry.html" target="_blank" rel="noopener">
-     <span class="tag">Open Studio · Sentences</span>
-     <h3>AI Speaking Coach</h3><span class="zh">Self-entry Sentences</span>
-     <p>輸入自己的句子內容，進行朗讀與口語練習，打造貼近個人需求的學習素材。</p>
-     <span class="go">建立自己的句子</span>
+     <h3>AI Speaking Coach</h3><div class="zh">Self-entry Sentences</div>
+     <p>輸入自己的句子，練朗讀與口語。</p>
     </a>
-   </section>
+   </div></div></div>
+  </section>
 
-   <div class="stack-gap"></div>
-
-   <section id="bilingual" style="--c:var(--sage)">
-    <div class="sec-head"><span class="no" style="color:var(--sage)">05</span><h2>學科雙語</h2><span class="en">Bilingual Subjects</span><span class="count">02</span></div>
-
+  <section class="item" id="bilingual" style="--c:var(--sage)">
+   <button class="head" aria-expanded="false"><span class="dot"></span><h2>學科雙語</h2><span class="sign"></span></button>
+   <div class="panel"><div class="panel-inner"><div class="cards">
     <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/L2ss.html" target="_blank" rel="noopener">
-     <span class="tag">Social Science</span>
-     <h3>iVocab L2 Social Science</h3><span class="zh">社會科學</span>
-     <p>50 個社會科學 concepts，上下冊，含 Big Idea 與互動複習。</p>
-     <span class="go">在新分頁開啟</span>
+     <h3>iVocab L2 Social Science</h3><div class="zh">社會科學</div>
     </a>
-
     <a class="card" href="https://ducj-creator.github.io/iVocab-Self-Practice/Junior2000ns.html" target="_blank" rel="noopener">
-     <span class="tag">Natural Science</span>
-     <h3>Junior 2000 Natural Science</h3><span class="zh">自然科學</span>
-     <p>20 個自然科學 concepts，雙語閱讀、重點與複述練習。</p>
-     <span class="go">在新分頁開啟</span>
+     <h3>Junior 2000 Natural Science</h3><div class="zh">自然科學</div>
     </a>
-   </section>
-  </div>
+   </div></div></div>
+  </section>
  </div>
 
- <footer>
-  <span>挑戰模式適合完成學習與複習後使用；正確率不穩定時，先回到「循環複習」鞏固題庫。</span>
-  <span class="sig">Tr. Shirley Du 杜老師</span>
- </footer>
+ <footer><span class="sig">Tr. Shirley Du 杜老師</span></footer>
 </div>
+<script>
+(function(){
+ var items=[].slice.call(document.querySelectorAll('.item'));
+ function setOpen(item){
+  items.forEach(function(it){
+   var on=it===item;
+   it.classList.toggle('open',on);
+   it.querySelector('.head').setAttribute('aria-expanded',on?'true':'false');
+  });
+ }
+ items.forEach(function(it){
+  it.querySelector('.head').addEventListener('click',function(){
+   setOpen(it.classList.contains('open')?null:it);
+  });
+ });
+ var q=new URLSearchParams(location.search).get('open')||location.hash.slice(1);
+ if(q==='none'){setOpen(null);}
+ else if(q){setOpen(document.getElementById(q)||items[0]);}
+ else{setOpen(items[0]);}
+})();
+</script>
 </body>
 </html>
