@@ -110,8 +110,13 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
 .upload b{color:var(--accent);font-size:1.02rem}
 .upload p{color:var(--mute);font-size:13.5px;margin-top:4px}
 .upload .status{margin-top:10px;font-weight:700;color:var(--accent);font-size:14px}
-.import-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
+.import-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
 .import-box{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fbfcfe}
+.import-main{border:2px solid var(--accent);background:var(--accent-soft);margin-bottom:16px}
+.import-main b{font-size:1.15rem}
+.import-main p{font-size:15px;color:var(--ink)}
+.import-main textarea{min-height:150px}
+.import-box .warn{color:var(--red);font-weight:700}
 .import-box b{color:var(--accent);font-size:1.02rem}
 .import-box p{color:var(--mute);font-size:14px;line-height:1.6;margin:6px 0 12px}
 .import-box textarea{width:100%;min-height:118px;resize:vertical;border:1px solid var(--line);
@@ -169,35 +174,36 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
   <section class="editor" id="editor" hidden>
     <h2>編輯考程</h2>
     <p class="hint">兩天或三天的考試一次設定好：每一天選日期、填科目和時間。科目可從清單選，也可以自己打字。改完按「完成」就會顯示在大屏上，並自動記住。</p>
-    <div class="upload" id="upload" onclick="document.getElementById('ocr-file').click()">
-      <b>📷 上傳考程表截圖，自動生成</b>
-      <p>點這裡選圖片，或把截圖拖進來、直接貼上（Ctrl+V）。辨識在本機進行，圖片不會上傳到任何伺服器。</p>
-      <div class="status" id="ocr-status"></div>
+    <div class="import-box import-main">
+      <b>📋 從自己班級的考程表複製貼上（推薦）</b>
+      <p>① 開自己班級的 sheet（有日期／節次／時間／科目那張）→ ② 全選整表複製（Ctrl+A、Ctrl+C）→ ③ 貼到下面，按「解析貼上的文字」。<br>
+      時間以表上為準；考試範圍會自動忽略，空白節次填自習、12:30–13:20 填午休。</p>
+      <textarea id="paste-text" placeholder="例如：&#10;日期	節次	時間	科目	範圍&#10;1/14（星期四）	1	08：10 - 08：30		&#10;	2	08：40 - 09：50	英語文(70 分鐘)	B3 U9-B4 U1-2"></textarea>
+      <div class="row-btns">
+        <button class="primary" onclick="handlePasteText()">解析貼上的文字</button>
+        <button onclick="document.getElementById('paste-text').value='';setImportStatus('')">清除</button>
+      </div>
     </div>
-    <input type="file" id="ocr-file" accept="image/*" hidden>
     <div class="import-grid">
-      <div class="import-box">
-        <b>📋 貼上考程表文字，自動生成</b>
-        <p>從 Word、Excel、PDF 或網頁把整張考程表複製，貼到下面（考試範圍會自動忽略，空白節次填自習、12:30–13:20 填午休）。</p>
-        <textarea id="paste-text" placeholder="例如：&#10;日期	節次	時間	科目	範圍&#10;1/14（星期四）	1	08:10-08:30		&#10;	2	08:40-09:50	英語文	B3 U9-B4 U1-2"></textarea>
-        <div class="row-btns">
-          <button class="primary" onclick="handlePasteText()">解析貼上的文字</button>
-          <button onclick="document.getElementById('paste-text').value='';setImportStatus('')">清除</button>
-        </div>
+      <div class="upload" id="upload" onclick="document.getElementById('ocr-file').click()" style="margin-bottom:0">
+        <b>📷 上傳考程表截圖</b>
+        <p>點這裡選圖片，或把截圖拖進來、直接貼上（Ctrl+V）。辨識在本機進行，圖片不會上傳到任何伺服器。</p>
+        <div class="status" id="ocr-status"></div>
       </div>
       <div class="import-box">
-        <b>🗂️ 上傳 CSV 檔</b>
-        <p>欄位要有日期、時間（或開始／結束）、科目；節次和範圍可有可無。UTF-8 或 Big5（Excel 另存 CSV）都可以。</p>
+        <b>🗂️ 上傳 CSV 檔（次要）</b>
+        <p>自己班級的 CSV（有日期、時間、科目欄）可直接上傳。<span class="warn">教學組全校總檔沒有時間欄</span>，只能選班級後依節次套預設時間，生成後務必逐列確認時間；有班級 sheet 請優先用上方複製貼上。UTF-8 或 Big5 都可以。</p>
         <div class="row-btns">
-          <button class="primary" onclick="document.getElementById('csv-file').click()">選擇 CSV 檔上傳</button>
+          <button onclick="document.getElementById('csv-file').click()">選擇 CSV 檔上傳</button>
           <button onclick="downloadSampleCsv()">⬇ 下載範例 CSV</button>
         </div>
-        <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
       </div>
     </div>
+    <input type="file" id="ocr-file" accept="image/*" hidden>
+    <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
     <div class="import-box" id="class-picker" hidden style="margin-bottom:18px">
       <b>🏫 這是全校總檔，請選班級</b>
-      <p>總檔裡每個班級一欄，選好班級就只抽那一欄的科目生成考程。</p>
+      <p><span class="warn">總檔沒有時間欄</span>，選好班級只抽那一欄科目，時間依節次套預設、生成後請逐列確認。有自己班級的 sheet（含時間欄）請改用上方複製貼上，時間才準。</p>
       <div class="row-btns" style="align-items:center">
         <select id="class-select" style="font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)"></select>
         <button class="primary" onclick="applyMatrixClass()">用這個班級生成</button>
@@ -1513,7 +1519,7 @@ function offerMatrixPicker(rows, matrix, sourceLabel) {
   if (mine) select.value = String(mine.col);
   picker.hidden = false;
   picker.scrollIntoView({ behavior: "smooth", block: "center" });
-  setImportStatus(`這是全校總檔（共 ${matrix.classes.length} 個班級欄），請選班級後按「用這個班級生成」` +
+  setImportStatus(`⚠️ 這是全校總檔（共 ${matrix.classes.length} 個班級欄），沒有時間欄：選班級生成後時間是依節次套的預設，請逐列確認。有班級 sheet 建議改用上方複製貼上。請選班級後按「用這個班級生成」` +
     (mine ? `，已先選好目前班級 ${mine.name}。` : "。"));
 }
 function applyMatrixClass() {
@@ -1528,7 +1534,7 @@ function applyMatrixClass() {
 }
 function handlePasteText() {
   const text = document.getElementById("paste-text").value;
-  if (!text.trim()) { setImportStatus("⚠️ 還沒有貼上文字。先從考程表複製整表，再貼到左邊的框裡。", true); return; }
+  if (!text.trim()) { setImportStatus("⚠️ 還沒有貼上文字。先開自己班級的 sheet 全選複製，再貼到上面的框裡。", true); return; }
   const rows = text.includes("\t") ? parseCsvRows(text) : text.split(/\r?\n/).map(splitRow);
   const matrix = detectMatrix(rows);
   if (matrix) { offerMatrixPicker(rows, matrix, "貼上的總檔"); return; }
