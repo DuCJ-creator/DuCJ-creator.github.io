@@ -750,9 +750,15 @@ function parseVerticalPass(result, W, H, opts={}){
     if (l.cy <= headerY) continue;
     for (const w of l.words){
       if (w.cx > subjLeft) continue;
-      let m = w.text.match(/^(\d{1,2})[/:](\d{1,2})$/) ||
-                w.text.match(/^(\d{1,2})月(\d{1,2})日?$/);
-      if (!m){
+      /* 日期在最左欄；斜線常被誤讀成 L/l/I/|（如 1/14→1L14），一併接受。
+         冒號形與時間欄的 HH:MM 易混，只接受更靠左的；時間字在時間欄不會進來 */
+      let m = null;
+      const sepM = w.text.match(/^(\d{1,2})([/LlI|\\:])(\d{1,2})$/);
+      if (sepM && w.cx <= timeLeft + W*(sepM[2]===":" ? 0.04 : 0.08))
+        m = [sepM[0], sepM[1], sepM[3]];
+      if (!m && w.cx <= timeLeft + W*0.08)
+        m = w.text.match(/^(\d{1,2})月(\d{1,2})日?$/);
+      if (!m && w.cx <= timeLeft + W*0.08){
         const bare = w.text.match(/^(\d)(\d{2})$/);
         if (bare && lines.some(l2=>Math.abs(l2.cy-l.cy)<H*0.035 && /星期/.test(l2.clean))) m = bare;
       }
@@ -830,7 +836,10 @@ function parseVerticalPass(result, W, H, opts={}){
     if (last) last.subjectRaw += " " + o.text;
     else observations.push({y:o.cy/H, date:dateAt(o.cy), period:null, time:null, subjectRaw:o.text});
   }
-  for (const o of observations){ o.name = subjectNameFromText(o.subjectRaw||""); o.anchorCount = uniqAnchors.length; }
+  for (const o of observations){ o.name = subjectNameFromText(o.subjectRaw||""); o.anchorCount = uniqAnchors.length;
+    /* 帶上本 pass 的日期錨點，合併時用全域錨點邊界判定列歸屬；
+       裁切補辨識（forceDate）不帶，避免污染全域錨點 */
+    o.anchors = opts.forceDate ? null : uniqAnchors.map(a=>({y:a.cy/H, date:a.date})); }
   return {observations, announce, headerY, bounds:{subjLeft,subjRight,timeLeft}};
 }
 
@@ -856,6 +865,28 @@ function mergeObservations(all){
     if ((o.subjectRaw||"").length>(c.subjectRaw||"").length) c.subjectRaw=o.subjectRaw;
     c.y = (c.y+o.y)/2;
   }
+  /* 全域日期錨點邊界：某次辨識漏掉某天的錨點時（例：1/14 誤讀），
+     該次所有列都會被標成另一天，只靠投票救不回只被該次看到的列。
+     改用所有 pass 錨點聯集，相鄰錨點中點為界，依列 y 判定歸屬。 */
+  const anchorSets = [...new Set(all.map(o=>o.anchors).filter(Boolean))];
+  const anchorPts = [];
+  for (const set of anchorSets) for (const a of set){
+    let p = anchorPts.find(p=>Math.abs(p.y-a.y)<0.03);
+    if (!p){ p={y:a.y, votes:{}}; anchorPts.push(p); }
+    p.votes[a.date] = (p.votes[a.date]||0)+1;
+    p.y = (p.y+a.y)/2;
+  }
+  const globalAnchors = anchorPts.sort((a,b)=>a.y-b.y)
+    .map(p=>({y:p.y, date:Object.entries(p.votes).sort((a,b)=>b[1]-a[1])[0][0]}))
+    .filter((a,i,arr)=>i===0 || a.date!==arr[i-1].date);
+  if (globalAnchors.length){
+    for (const c of clusters){
+      let date = globalAnchors[0].date;
+      for (let i=1;i<globalAnchors.length;i++)
+        if (c.y >= (globalAnchors[i-1].y+globalAnchors[i].y)/2) date = globalAnchors[i].date;
+      c.date = date;
+    }
+  }
   clusters.sort((a,b)=>a.date.localeCompare(b.date)||a.y-b.y);
   /* 時間修復：1:10 這種漏掉十位數，依同日前後列順序判斷 */
   let prevEnd=null, prevDate=null;
@@ -872,11 +903,15 @@ function mergeObservations(all){
   return clusters;
 }
 function clustersToDays(clusters){
-  const days={};
+  const days={}, seen=new Set();
   for (const c of clusters){
     if (!c.time?.full) continue;
     if (toMin(c.time.end)<=toMin(c.time.start)) continue;
-    (days[c.date] ??= []).push({name:fillBlankName(c.name,c.time.start,c.time.end),start:c.time.start,end:c.time.end});
+    const item={name:fillBlankName(c.name,c.time.start,c.time.end),start:c.time.start,end:c.time.end};
+    const key=`${c.date}|${item.start}|${item.end}|${item.name}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    (days[c.date] ??= []).push(item);
   }
   return Object.entries(days).sort().map(([date,items])=>({
     date, items:items.sort((a,b)=>toMin(a.start)-toMin(b.start))}));
