@@ -110,6 +110,23 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
 .upload b{color:var(--accent);font-size:1.02rem}
 .upload p{color:var(--mute);font-size:13.5px;margin-top:4px}
 .upload .status{margin-top:10px;font-weight:700;color:var(--accent);font-size:14px}
+.import-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
+.import-box{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fbfcfe}
+.import-box b{color:var(--accent);font-size:1.02rem}
+.import-box p{color:var(--mute);font-size:14px;line-height:1.6;margin:6px 0 12px}
+.import-box textarea{width:100%;min-height:118px;resize:vertical;border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.6;
+  background:var(--panel);color:var(--ink)}
+.import-box textarea:focus{border-color:var(--accent);outline:none}
+.import-box .row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.import-box .row-btns button{border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.import-box .row-btns button:hover{border-color:var(--accent);color:var(--accent)}
+.import-box .row-btns .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.import-box .row-btns .primary:hover{color:#fff}
+.import-status{margin-top:12px;font-weight:700;color:var(--accent);font-size:15px;line-height:1.7;white-space:pre-line}
+.import-status.err{color:var(--red)}
+@media (max-width:860px){.import-grid{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);
   color:#fff;font-weight:700;border-radius:999px;padding:11px 22px;z-index:60}
 
@@ -158,6 +175,35 @@ main{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px;al
       <div class="status" id="ocr-status"></div>
     </div>
     <input type="file" id="ocr-file" accept="image/*" hidden>
+    <div class="import-grid">
+      <div class="import-box">
+        <b>📋 貼上考程表文字，自動生成</b>
+        <p>從 Word、Excel、PDF 或網頁把整張考程表複製，貼到下面（考試範圍會自動忽略，空白節次填自習、12:30–13:20 填午休）。</p>
+        <textarea id="paste-text" placeholder="例如：&#10;日期	節次	時間	科目	範圍&#10;1/14（星期四）	1	08:10-08:30		&#10;	2	08:40-09:50	英語文	B3 U9-B4 U1-2"></textarea>
+        <div class="row-btns">
+          <button class="primary" onclick="handlePasteText()">解析貼上的文字</button>
+          <button onclick="document.getElementById('paste-text').value='';setImportStatus('')">清除</button>
+        </div>
+      </div>
+      <div class="import-box">
+        <b>🗂️ 上傳 CSV 檔</b>
+        <p>欄位要有日期、時間（或開始／結束）、科目；節次和範圍可有可無。UTF-8 或 Big5（Excel 另存 CSV）都可以。</p>
+        <div class="row-btns">
+          <button class="primary" onclick="document.getElementById('csv-file').click()">選擇 CSV 檔上傳</button>
+          <button onclick="downloadSampleCsv()">⬇ 下載範例 CSV</button>
+        </div>
+        <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+      </div>
+    </div>
+    <div class="import-box" id="class-picker" hidden style="margin-bottom:18px">
+      <b>🏫 這是全校總檔，請選班級</b>
+      <p>總檔裡每個班級一欄，選好班級就只抽那一欄的科目生成考程。</p>
+      <div class="row-btns" style="align-items:center">
+        <select id="class-select" style="font:inherit;font-size:17px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)"></select>
+        <button class="primary" onclick="applyMatrixClass()">用這個班級生成</button>
+      </div>
+    </div>
+    <div class="import-status" id="import-status" role="status"></div>
     <div class="title-row">
       <label for="edit-title">考試名稱</label>
       <input id="edit-title" placeholder="例如：期中會試" style="width:200px">
@@ -530,7 +576,7 @@ async function handleImageFile(file) {
       return;
     }
     data = { title: parsed.title || data.title,
-             className: parsed.className || data.className,
+             className: compressClassName(parsed.className) || data.className,
              days: parsed.days };
     buildEditor();
     const named = parsed.days.reduce((a, d) => a + d.items.length, 0);
@@ -1112,8 +1158,401 @@ function parseSchedule(result) {
   return { title: byText.title, className: byText.className, days };
 }
 
+
+/* ---------- 貼上文字 / CSV 匯入 ----------
+   三種格式都進同一個編輯區預覽，確認後按「完成」套用：
+   1) 教學組總檔矩陣：列=日期+節數、欄=各班級、格=科目（無時間欄，依節次套預設時間）
+   2) 一般表格貼上：日期/節次/時間/科目(/範圍)，tab、多空格或逗號分隔
+   3) CSV：表頭中英文皆可、無表頭猜欄位、UTF-8/Big5 皆可 */
+const importStatusEl = () => document.getElementById("import-status");
+function setImportStatus(text, isErr) {
+  const el = importStatusEl();
+  el.textContent = text || "";
+  el.classList.toggle("err", !!isErr);
+}
+const normFull = s => String(s ?? "")
+  .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+  .replace(/：/g, ":").replace(/／/g, "/").replace(/（/g, "(").replace(/）/g, ")")
+  .replace(/，/g, ",").replace(/　/g, " ");
+const pad2 = n => String(n).padStart(2, "0");
+const fmtTime = (h, m) => `${pad2(+h)}:${pad2(+m)}`;
+
+/* 從文字抽日期：2027/1/14、2027-01-14、2027年1月14日、1/14、1月14日，可帶星期 */
+function extractDate(text, announce) {
+  const t = normFull(text);
+  let m = t.match(/(\d{4})\s*[\/\-年]\s*(\d{1,2})\s*[\/\-月]\s*(\d{1,2})\s*日?/);
+  if (m) return { date: `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`, rest: t.replace(m[0], " ") };
+  m = t.match(/(?<!\d)(\d{1,2})\s*\/\s*(\d{1,2})(?!\d|\/)/) ||
+      t.match(/(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+  if (m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) {
+    const wd = t.match(/星期([日天一二三四五六])/) || t.match(/\(([日天一二三四五六])\)/);
+    const y = resolveYear(+m[1], +m[2], wd ? WEEKDAY[wd[1]] : null, announce);
+    return { date: `${y}-${pad2(m[1])}-${pad2(m[2])}`,
+             rest: t.replace(m[0], " ").replace(/\(?星期[日天一二三四五六]\)?/g, " ") };
+  }
+  return null;
+}
+const TIME_RANGE_RE = /(\d{1,2}):(\d{2})\s*[-~～–—至]\s*(\d{1,2}):(\d{2})/;
+function extractTimeRange(text) {
+  const m = normFull(text).match(TIME_RANGE_RE);
+  if (!m) return null;
+  return { start: fmtTime(m[1], m[2]), end: fmtTime(m[3], m[4]), rest: normFull(text).replace(m[0], " ") };
+}
+function cleanSubjectName(raw) {
+  let s = normFull(raw || "").replace(/\s*\n\s*/g, "／")
+    .replace(/\(\d+分鐘\)/g, "").replace(/\s+/g, " ").trim()
+    .replace(/^[\/／、,，\s]+|[\/／、,，\s]+$/g, "");
+  if (!s) return "";
+  const extracted = subjectNameFromText(s);
+  /* 已知科目（含同列多科）用抽取結果統一格式；不認識的科目保留老師打的字 */
+  if (extracted && (s.includes("／") || s.includes("/") || s.includes(" ") ||
+      extracted.replace(/／/g, "").length >= s.replace(/[\s\/／]/g, "").length - 2))
+    return extracted;
+  return s;
+}
+/* 節次預設時間（總檔無時間欄時套用）：英語文70分、國語文60分、數學80分、其餘50分 */
+function periodTimes(period, subject, nextSubject) {
+  const isEng = /英語文|英文/.test(subject || "");
+  const isChi = /國語文|國文/.test(subject || "");
+  const p2Start = /英語文|英文/.test(nextSubject || "") ? "08:40"
+    : /國語文|國文/.test(nextSubject || "") ? "08:50" : "09:00";
+  switch (+period) {
+    case 1: { const e = toMin(p2Start) - 10;
+      return { start: "08:10", end: fmtTime(Math.floor(e / 60), e % 60) }; }
+    case 2: return { start: isEng ? "08:40" : isChi ? "08:50" : "09:00", end: "09:50" };
+    case 3: return { start: "10:05", end: "10:55" };
+    case 4: return { start: "11:10", end: "12:00" };
+    case 5: return { start: "12:30", end: "13:20" };
+    case 6: return { start: "13:30", end: "14:20" };
+    case 7: return { start: "14:35", end: /數學/.test(subject || "") ? "15:55" : "15:25" };
+    case 8: return { start: "15:40", end: "16:30" };
+    default: return null;
+  }
+}
+function daysFromMap(map) {
+  return Object.entries(map).sort().map(([date, items]) => ({
+    date, items: items.sort((a, b) => toMin(a.start) - toMin(b.start)) }));
+}
+function addItem(map, seen, date, name, start, end) {
+  if (!date || !start || !end || toMin(end) <= toMin(start)) return false;
+  const item = { name: fillBlankName(name, start, end), start, end };
+  const key = `${date}|${start}|${end}|${item.name}`;
+  if (seen.has(key)) return true;
+  seen.add(key);
+  (map[date] ??= []).push(item);
+  return true;
+}
+
+/* ---- 矩陣總檔：第一列班級、第二列 日期/節數/科目×N ---- */
+function detectMatrix(rows) {
+  for (let i = 0; i + 1 < Math.min(rows.length, 4); i++) {
+    const head = rows[i + 1].map(c => normFull(c).trim());
+    const dateCol = head.findIndex(c => /^日期$/.test(c));
+    const periodCol = head.findIndex(c => /^(節數|節次|節)$/.test(c));
+    const subjectCols = head.map((c, j) => /^科目$/.test(c) ? j : -1).filter(j => j >= 0);
+    if (dateCol >= 0 && periodCol >= 0 && subjectCols.length >= 2) {
+      const classes = subjectCols.map(j => ({
+        col: j, name: normFull(rows[i][j] || "").trim() || `第 ${j + 1} 欄` }));
+      return { headerRow: i + 1, dateCol, periodCol, classes };
+    }
+  }
+  return null;
+}
+function parseMatrix(rows, matrix, classCol) {
+  const map = {}, seen = new Set(), warnings = [];
+  let currentDate = null;
+  const rawRows = [];
+  for (let i = matrix.headerRow + 1; i < rows.length; i++) {
+    const r = rows[i];
+    const dateCell = normFull(r[matrix.dateCol] || "").trim();
+    if (dateCell) {
+      const d = extractDate(dateCell, null);
+      if (d) currentDate = d.date;
+      else warnings.push(`第 ${i + 1} 列日期「${dateCell}」看不懂，已略過該列`);
+    }
+    const period = parseInt(normFull(r[matrix.periodCol] || "").trim(), 10);
+    if (!currentDate || !period) continue;
+    rawRows.push({ date: currentDate, period,
+                   subject: cleanSubjectName(r[classCol] || "") });
+  }
+  rawRows.forEach((row, i) => {
+    const next = rawRows[i + 1];
+    const t = periodTimes(row.period, row.subject,
+      next && next.date === row.date ? next.subject : "");
+    if (!t) { warnings.push(`${row.date} 第 ${row.period} 節沒有預設時間，已略過，請手動補`); return; }
+    addItem(map, seen, row.date, row.subject, t.start, t.end);
+  });
+  return { days: daysFromMap(map), warnings, usedPresetTimes: true };
+}
+
+/* ---- 一般表格列（貼上 / CSV 共用） ---- */
+const HEADER_KEYS = [
+  ["date", /^(日期|date|day|考試日期)$/i],
+  ["period", /^(節次|節數|節|period)$/i],
+  ["time", /^(時間|time|考試時間|時段)$/i],
+  ["start", /^(開始|開始時間|起|start|begin|from)$/i],
+  ["end", /^(結束|結束時間|訖|end|to|until)$/i],
+  ["subject", /^(科目|課程|subject|name|考試科目)$/i],
+  ["scope", /^(範圍|考試範圍|scope|備註|note)$/i],
+  ["className", /^(班級|適用班級|class)$/i]
+];
+function headerMap(cells) {
+  const map = {};
+  cells.forEach((c, j) => {
+    const t = normFull(c).trim();
+    for (const [key, re] of HEADER_KEYS) if (re.test(t) && map[key] == null) map[key] = j;
+  });
+  return (map.subject != null && (map.time != null || map.start != null || map.date != null))
+    ? map : null;
+}
+function splitRow(line) {
+  if (line.includes("\t")) return line.split("\t");
+  if ((line.match(/,/g) || []).length >= 2 && !/^\d{1,2}\/\d{1,2}/.test(line.trim()))
+    return parseCsvRows(line)[0] || [line];
+  return line.split(/\s{2,}/);
+}
+function parseTableRows(rows, sourceLabel) {
+  const map = {}, seen = new Set(), warnings = [];
+  let currentDate = null, announce = null, title = "", className = "";
+  let cols = null, lastItem = null;
+  rows.forEach((cellsRaw, idx) => {
+    const cells = cellsRaw.map(c => normFull(c ?? ""));
+    const line = cells.join(" ").trim();
+    if (!line) return;
+    const ann = line.replace(/\s+/g, "").match(/公告日期:?(\d{4})年(\d{1,2})月(\d{1,2})日/);
+    if (ann) { announce = { year: +ann[1], month: +ann[2], day: +ann[3] }; return; }
+    const meta = parseTitleClass(line);
+    if (meta.title && !extractTimeRange(line)) title = title || meta.title;
+    if (meta.className) className = className || meta.className;
+    if (/適用班級/.test(line) && !extractTimeRange(line)) return;
+    const hm = headerMap(cells);
+    if (hm && !extractTimeRange(line)) { cols = hm; return; }
+    if (/^(日期|節次|節數)/.test(line.replace(/\s+/g, "")) && /科目/.test(line) &&
+        !extractTimeRange(line)) return; /* 表頭但欄位認不全 */
+
+    let date = null, period = null, start = null, end = null, subject = "";
+    if (cols) {
+      const get = k => cols[k] != null ? (cells[cols[k]] || "").trim() : "";
+      const d = get("date") ? extractDate(get("date"), announce) : null;
+      if (d) date = d.date;
+      period = parseInt(get("period"), 10) || null;
+      const tr = extractTimeRange(get("time"));
+      if (tr) { start = tr.start; end = tr.end; }
+      const s1 = get("start").match(/(\d{1,2}):(\d{2})/);
+      const s2 = get("end").match(/(\d{1,2}):(\d{2})/);
+      if (s1) start = fmtTime(s1[1], s1[2]);
+      if (s2) end = fmtTime(s2[1], s2[2]);
+      subject = cleanSubjectName(get("subject"));
+      if (get("className")) className = className || get("className");
+    } else {
+      /* 無表頭：逐格猜——日期格、時間格、節次格拿掉，剩下第一格是科目，其餘是範圍忽略 */
+      const rest = [];
+      for (const cell of cells) {
+        let c = cell.trim();
+        if (!c) continue;
+        const d = extractDate(c, announce);
+        if (d && !date && d.rest.replace(/[\s()星期日天一二三四五六]/g, "").length <= 2) {
+          date = d.date; continue;
+        }
+        const tr = extractTimeRange(c);
+        if (tr && !start) {
+          start = tr.start; end = tr.end;
+          c = tr.rest.trim();
+          if (!c) continue;
+        }
+        if (/^第?\d{1,2}節?$/.test(c) && period == null) { period = parseInt(c, 10); continue; }
+        rest.push(c);
+      }
+      /* 時間拆成開始/結束兩格 */
+      if (!start) {
+        const times = [];
+        for (let i = rest.length - 1; i >= 0; i--) {
+          const m = rest[i].match(/^(\d{1,2}):(\d{2})$/);
+          if (m) { times.unshift(fmtTime(m[1], m[2])); rest.splice(i, 1); }
+        }
+        if (times.length >= 2) { start = times[0]; end = times[1]; }
+      }
+      subject = cleanSubjectName(rest[0] || "");
+      /* 純文字一列全擠在一格：日期 時間 科目 範圍… */
+      if (!start && cells.length === 1) {
+        let t = line;
+        const d = extractDate(t, announce);
+        if (d) { date = date || d.date; t = d.rest; }
+        const tr = extractTimeRange(t);
+        if (tr) {
+          start = tr.start; end = tr.end;
+          t = tr.rest.replace(/^\s*第?\d{1,2}節?\s+/, " ").trim();
+          const first = t.split(/\s+/)[0] || "";
+          subject = cleanSubjectName(first);
+        }
+      }
+    }
+    if (date) currentDate = date;
+    if (!start && period && currentDate) {
+      /* 只有節次沒有時間：套預設時間（下一科未知，英語文/國語文以本科判斷） */
+      const t = periodTimes(period, subject, "");
+      if (t) { start = t.start; end = t.end; }
+    }
+    if (start && end) {
+      if (!currentDate) {
+        warnings.push(`第 ${idx + 1} 列有時間 ${start}-${end} 但看不到日期，已略過`);
+        return;
+      }
+      const before = (map[currentDate] || []).length;
+      if (addItem(map, seen, currentDate, subject, start, end) &&
+          (map[currentDate] || []).length > before)
+        lastItem = map[currentDate][map[currentDate].length - 1];
+      return;
+    }
+    /* 只有科目名的續列（同列第二科被拆行）：補到上一列 */
+    if (subject && lastItem && !date && !period) {
+      const known = subjectNameFromText(subject);
+      if (known && known === subject) {
+        if (lastItem.name === "自習") lastItem.name = subject;
+        else if (!lastItem.name.includes(subject)) lastItem.name += "／" + subject;
+        return;
+      }
+    }
+    if (date && !subject) return; /* 日期標題列 */
+    if (/^\d{1,2}:\d{2}/.test(line) || (subject && period))
+      warnings.push(`第 ${idx + 1} 列看不懂：「${line.slice(0, 40)}」，已略過`);
+  });
+  return { title, className, days: daysFromMap(map), warnings };
+}
+
+/* ---- CSV ---- */
+function parseCsvRows(text) {
+  const rows = [];
+  let row = [], cell = "", quoted = false;
+  const src = text.replace(/^\uFEFF/, "");
+  const delim = (() => {
+    const first = src.split(/\r?\n/).slice(0, 6).join("\n");
+    const counts = [",", "\t", ";"].map(d => [d, first.split(d).length]);
+    return counts.sort((a, b) => b[1] - a[1])[0][0];
+  })();
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (quoted) {
+      if (c === '"') {
+        if (src[i + 1] === '"') { cell += '"'; i++; }
+        else quoted = false;
+      } else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === delim) { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && src[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      if (row.some(x => x.trim())) rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some(x => x.trim())) rows.push(row);
+  return rows;
+}
+async function decodeCsvFile(file) {
+  const buf = await file.arrayBuffer();
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buf);
+  } catch {
+    return new TextDecoder("big5").decode(buf);
+  }
+}
+const SAMPLE_CSV = "\uFEFF日期,節次,開始,結束,科目,範圍\r\n" +
+  "2027-01-14,1,08:10,08:30,,\r\n" +
+  "2027-01-14,2,08:40,09:50,英語文,B3 U9-B4 U1-2\r\n" +
+  "2027-01-14,5,12:30,13:20,,\r\n" +
+  "2027-01-14,7,14:35,15:55,數學A／數學B,\r\n" +
+  "2027-01-15,2,08:50,09:50,國語文,\r\n";
+function downloadSampleCsv() {
+  const url = URL.createObjectURL(new Blob([SAMPLE_CSV], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "考程表範例.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  setImportStatus("範例 CSV 已下載：科目空白會自動填自習，12:30–13:20 空白填午休，範圍欄可留空或刪掉。");
+}
+
+/* ---- 套用到編輯區（與截圖解析同一流程） ---- */
+let pendingMatrix = null;
+/* 2028TCLIPa/2028TCLIPb/2028TCLIPc -> 2028TCLIPa/b/c */
+function compressClassName(name) {
+  const m = String(name || "").match(/^(\d{4}[A-Za-z]+)([a-z])((?:\/\1[a-z])+)$/);
+  if (!m) return name;
+  return m[1] + m[2] + m[3].replace(new RegExp("/" + m[1], "g"), "/");
+}
+function applyParsed(parsed, sourceLabel) {
+  if (!parsed.days.length) {
+    setImportStatus(`⚠️ ${sourceLabel}沒有解析出考程。` +
+      (parsed.warnings?.length ? "\n" + parsed.warnings.join("\n") :
+       "\n請確認內容有日期、時間和科目，或改用截圖上傳。"), true);
+    return false;
+  }
+  data = { title: parsed.title || data.title,
+           className: compressClassName(parsed.className) || data.className,
+           days: parsed.days };
+  buildEditor();
+  const total = parsed.days.reduce((a, d) => a + d.items.length, 0);
+  const blank = parsed.days.reduce((a, d) =>
+    a + d.items.filter(e => e.name === "自習" || e.name === "午休").length, 0);
+  setImportStatus(`✅ ${sourceLabel}已生成 ${parsed.days.length} 天、共 ${total} 節` +
+    (blank ? `（含自習／午休 ${blank} 節）` : "") + "，請檢查後按下方「完成」。" +
+    (parsed.usedPresetTimes ?
+      "\n⏰ 這份檔案沒有時間欄，時間依節次套用預設（英語文 70 分、國語文 60 分、數學 80 分、其餘 50 分、午休 12:30–13:20），請逐列確認。" : "") +
+    (parsed.warnings?.length ? "\n⚠️ " + parsed.warnings.join("\n⚠️ ") : ""));
+  toast(sourceLabel + "解析完成，請檢查考程");
+  return true;
+}
+function offerMatrixPicker(rows, matrix, sourceLabel) {
+  pendingMatrix = { rows, matrix, sourceLabel };
+  const picker = document.getElementById("class-picker");
+  const select = document.getElementById("class-select");
+  select.innerHTML = matrix.classes.map(c =>
+    `<option value="${c.col}">${esc(c.name)}</option>`).join("");
+  const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const mine = matrix.classes.find(c => norm(c.name) === norm(data.className));
+  if (mine) select.value = String(mine.col);
+  picker.hidden = false;
+  picker.scrollIntoView({ behavior: "smooth", block: "center" });
+  setImportStatus(`這是全校總檔（共 ${matrix.classes.length} 個班級欄），請選班級後按「用這個班級生成」` +
+    (mine ? `，已先選好目前班級 ${mine.name}。` : "。"));
+}
+function applyMatrixClass() {
+  if (!pendingMatrix) return;
+  const col = +document.getElementById("class-select").value;
+  const cls = pendingMatrix.matrix.classes.find(c => c.col === col);
+  const parsed = parseMatrix(pendingMatrix.rows, pendingMatrix.matrix, col);
+  parsed.className = (cls?.name || "").replace(/,/g, "/");
+  document.getElementById("class-picker").hidden = true;
+  applyParsed(parsed, `${pendingMatrix.sourceLabel}（${cls?.name || ""}）`);
+  pendingMatrix = null;
+}
+function handlePasteText() {
+  const text = document.getElementById("paste-text").value;
+  if (!text.trim()) { setImportStatus("⚠️ 還沒有貼上文字。先從考程表複製整表，再貼到左邊的框裡。", true); return; }
+  const rows = text.includes("\t") ? parseCsvRows(text) : text.split(/\r?\n/).map(splitRow);
+  const matrix = detectMatrix(rows);
+  if (matrix) { offerMatrixPicker(rows, matrix, "貼上的總檔"); return; }
+  applyParsed(parseTableRows(rows, "貼上"), "貼上的文字");
+}
+async function handleCsvFile(file) {
+  if (!file) return;
+  try {
+    const text = await decodeCsvFile(file);
+    const rows = parseCsvRows(text);
+    if (!rows.length) { setImportStatus("⚠️ CSV 是空的，沒有讀到任何列。", true); return; }
+    const matrix = detectMatrix(rows);
+    if (matrix) { offerMatrixPicker(rows, matrix, "CSV 總檔"); return; }
+    applyParsed(parseTableRows(rows, "CSV"), "CSV");
+  } catch (e) {
+    setImportStatus("⚠️ CSV 讀取失敗，請確認檔案是 .csv（UTF-8 或 Big5）。", true);
+  }
+}
+
 document.getElementById("ocr-file").addEventListener("change", e => {
   handleImageFile(e.target.files[0]); e.target.value = "";
+});
+document.getElementById("csv-file").addEventListener("change", e => {
+  handleCsvFile(e.target.files[0]); e.target.value = "";
 });
 const uploadEl = document.getElementById("upload");
 ["dragenter", "dragover"].forEach(ev => uploadEl.addEventListener(ev, e => {
